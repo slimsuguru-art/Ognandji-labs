@@ -1,7 +1,5 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
 // --- Connexion Supabase (projet Ognandji Labs) -----------------------
-const supabase = createClient(
+const getSupabase = async () => (await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')).createClient(
   'https://ntvkdoacmiigohhkimcs.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50dmtkb2FjbWlpZ29oaGtpbWNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzNjcxNTYsImV4cCI6MjEwMTk0MzE1Nn0.2OAczo_y16AkFdwt9izR75OO-Qx6gfmazYTXbkqybMY'
 );
@@ -23,16 +21,12 @@ document.querySelectorAll('.nav-links a').forEach(link => {
   });
 });
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+// --- Téléphone de démonstration ---
+const tabs = document.querySelectorAll('[data-show]');
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  tabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+  document.querySelectorAll('[data-screen]').forEach(s => { s.hidden = s.dataset.screen !== tab.dataset.show; });
+}));
 
 // --- Formulaire "Démarrer un projet" ---------------------------------
 // Validation 100% côté navigateur pour l'instant. Le point de branchement
@@ -100,7 +94,7 @@ if (projectForm) {
       data.description
     ].filter(Boolean);
     const body = lines.join('\n');
-    return `mailto:contact@ognandjilabs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:ognandjijuniorarafat@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   // TODO (prochaine étape) : notification email automatique à chaque
@@ -108,7 +102,10 @@ if (projectForm) {
   // un Database Webhook sur la table demandes_projet (service email : Resend
   // à confirmer). Pour l'instant, seul l'enregistrement en base est actif.
   const handleProjectFormSubmit = async (data) => {
-    const { error } = await supabase.from('demandes_projet').insert([{
+    let error;
+    try {
+    const supabase = await getSupabase();
+    ({ error } = await supabase.from('demandes_projet').insert([{
       nom: data.nom,
       email: data.email,
       entreprise: data.entreprise || null,
@@ -117,7 +114,8 @@ if (projectForm) {
       budget: data.budget || null,
       delai: data.delai || null,
       description: data.description
-    }]);
+    }]));
+    } catch (e) { error = e; }
 
     if (error) {
       console.error('Erreur Supabase :', error);
@@ -153,7 +151,7 @@ if (projectForm) {
 
     if (submitButton) {
       submitButton.disabled = false;
-      submitButton.innerHTML = 'Envoyer ma demande <span>↗</span>';
+      submitButton.textContent = 'Envoyer ma demande';
     }
 
     const successEl = document.getElementById('formSuccess');
