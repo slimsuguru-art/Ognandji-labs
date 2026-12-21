@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ognandji Labs — Votre idée. Votre présence. Sites web, applications web et mobiles pour entrepreneurs et petites entreprises.">
-  <title>Ognandji Labs — Votre idée. Votre présence.</title>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Sites et applications web pour entrepreneurs et petites entreprises au Gabon, par Ognandji Junior Arafat.">
+  <title>Ognandji Labs, développeur web et mobile au Gabon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header" id="top">
     <nav class="navbar container" aria-label="Navigation principale">
       <a class="brand" href="#top" aria-label="Ognandji Labs — Accueil">
-        <span>OGNANDJI</span><small>LABS</small>
+        ognandji<span>.labs_</span>
       </a>
 
       <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
@@ -26,122 +24,91 @@
 
       <div class="nav-links">
         <a href="#services">Services</a>
-        <a href="#approche">Approche</a>
         <a href="#processus">Processus</a>
         <a href="#realisations">Réalisations</a>
         <a href="#about">À propos</a>
         <a href="#faq">FAQ</a>
-        <a class="nav-cta" href="#projet">Démarrer un projet <span>↗</span></a>
+        <a class="nav-cta" href="#projet">Démarrer un projet</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="hero container">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">OGNANDJI LABS · DIGITAL DEVELOPMENT</p>
-        <h1>Votre idée.<br><span>Votre présence.</span></h1>
-        <p class="hero-text">
-          Nous créons des sites web et des applications modernes pour les entrepreneurs
-          et les petites entreprises qui veulent construire une présence numérique qui leur ressemble.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#projet">Démarrer un projet <span>↗</span></a>
-          <a class="button button-light" href="#services">Découvrir les services</a>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Votre activité mérite un vrai site web.</h1>
+          <p class="hero-text">Je suis Ognandji Junior Arafat. Depuis le Gabon, je conçois et développe des sites, des applications web et mobiles pour les entrepreneurs et petites entreprises.</p>
+          <div class="hero-actions">
+            <a class="button button-white" href="#projet">Démarrer un projet</a>
+            <a class="button" href="#realisations">Voir les projets</a>
+          </div>
         </div>
-      </div>
+        <div class="editor">
+          <input type="radio" name="vue" id="v-code" checked>
+          <label for="v-code">projet.js</label>
+          <input type="radio" name="vue" id="v-web">
+          <label for="v-web">aperçu</label>
+          <pre class="pane code"><b>const</b> projet = {
+  client: <i>"votre entreprise"</i>,
+  besoin: <i>"être visible en ligne"</i>,
+  livrable: <i>"site web"</i>,
+  mobile: <b>true</b>
+};
 
-      <div class="hero-visual reveal" aria-hidden="true">
-        <div class="visual-grid"></div>
-        <div class="visual-card">
-          <div class="visual-top"><span>01</span><span>OL</span></div>
-          <div class="visual-title">BUILD<br>WHAT<br>MATTERS.</div>
-          <div class="visual-bottom">WEB / MOBILE / DIGITAL</div>
+<b>await</b> labs.construire(projet);</pre>
+          <div class="pane preview">
+            <strong>Votre entreprise</strong>
+            <p>Vos services, vos tarifs et vos contacts, à portée de main.</p>
+            <span>Nous contacter</span>
+            <div></div><div></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>WEB</span><i>✦</i><span>APPLICATIONS</span><i>✦</i><span>MOBILE</span><i>✦</i><span>DIGITAL</span><i>✦</i>
-        <span>WEB</span><i>✦</i><span>APPLICATIONS</span><i>✦</i><span>MOBILE</span><i>✦</i><span>DIGITAL</span><i>✦</i>
-      </div>
-    </div>
-
     <section class="section container" id="services">
-      <div class="section-heading reveal">
-        <p class="eyebrow">01 — SERVICES</p>
+      <div class="section-heading">
         <h2>Des solutions numériques pensées pour votre activité.</h2>
       </div>
 
       <div class="services-grid">
-        <article class="service-card reveal">
-          <span class="number">01</span>
-          <h3>Sites web <span>↗</span></h3>
+        <article class="service-card">
+          <h3>Sites web</h3>
           <p>Des sites modernes, rapides et responsives pour présenter votre activité et renforcer votre présence en ligne.</p>
         </article>
-        <article class="service-card reveal">
-          <span class="number">02</span>
-          <h3>Applications web <span>↗</span></h3>
+        <article class="service-card">
+          <h3>Applications web</h3>
           <p>Des plateformes et outils web conçus pour répondre aux besoins spécifiques de votre activité.</p>
         </article>
-        <article class="service-card reveal">
-          <span class="number">03</span>
-          <h3>Applications mobiles <span>↗</span></h3>
+        <article class="service-card">
+          <h3>Applications mobiles</h3>
           <p>Des applications mobiles pensées autour de votre projet, de vos utilisateurs et de vos objectifs.</p>
         </article>
       </div>
     </section>
 
-    <section class="dark-section" id="approche">
-      <div class="section container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">02 — NOTRE APPROCHE</p>
-          <h2>Pas besoin de complexifier les choses.</h2>
-          <p class="section-lead">Votre entreprise a besoin d'une solution adaptée à ses besoins réels, pas d'une technologie compliquée juste pour paraître impressionnante.</p>
-        </div>
-
-        <div class="principles">
-          <article class="principle reveal">
-            <span>01</span><h3>Comprendre</h3>
-            <p>Chaque projet commence par comprendre votre activité, vos objectifs et vos utilisateurs.</p>
-          </article>
-          <article class="principle reveal">
-            <span>02</span><h3>Simplifier</h3>
-            <p>Nous privilégions les solutions simples, utiles et faciles à faire évoluer.</p>
-          </article>
-          <article class="principle reveal">
-            <span>03</span><h3>Construire</h3>
-            <p>Nous transformons votre idée en un produit numérique concret et fonctionnel.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="section container" id="processus">
-      <div class="section-heading reveal">
-        <p class="eyebrow">03 — PROCESSUS</p>
+      <div class="section-heading">
         <h2>De l'idée à la solution.</h2>
       </div>
 
       <div class="process">
-        <article class="process-step reveal"><span>01</span><h3>Discussion</h3><p>Vous présentez votre idée et vos besoins.</p></article>
-        <article class="process-step reveal"><span>02</span><h3>Conception</h3><p>Nous définissons la structure et les fonctionnalités.</p></article>
-        <article class="process-step reveal"><span>03</span><h3>Développement</h3><p>Nous construisons votre solution.</p></article>
-        <article class="process-step reveal"><span>04</span><h3>Livraison</h3><p>Votre produit est prêt à être utilisé.</p></article>
+        <article class="process-step"><span>01</span><h3>Discussion</h3><p>Vous présentez votre idée et vos besoins.</p></article>
+        <article class="process-step"><span>02</span><h3>Conception</h3><p>Je définis la structure et les fonctionnalités.</p></article>
+        <article class="process-step"><span>03</span><h3>Développement</h3><p>Je construis votre solution.</p></article>
+        <article class="process-step"><span>04</span><h3>Livraison</h3><p>Votre produit est prêt à être utilisé.</p></article>
       </div>
     </section>
 
     <section class="section container" id="realisations">
-      <div class="section-heading reveal">
-        <p class="eyebrow">04 — RÉALISATIONS</p>
+      <div class="section-heading">
         <h2>Des projets construits, pas juste imaginés.</h2>
       </div>
 
-      <div class="portfolio-grid portfolio-grid-2">
-        <article class="portfolio-card reveal">
+      <div class="portfolio-grid">
+        <article class="portfolio-card">
           <div class="portfolio-top">
-            <span class="number">01</span>
             <span class="portfolio-tag">Plateforme web</span>
           </div>
           <h3>Les Histoires</h3>
@@ -151,9 +118,14 @@
           </div>
         </article>
 
-        <article class="portfolio-card reveal">
+        <article class="portfolio-card">
+          <div class="portfolio-top"><span class="portfolio-tag">Plateforme immobilière (MVP)</span></div>
+          <h3>KAZA</h3>
+          <p>Plateforme web qui met en relation bailleurs et locataires.</p>
+        </article>
+
+        <article class="portfolio-card">
           <div class="portfolio-top">
-            <span class="number">02</span>
             <span class="portfolio-tag">Digitalisation</span>
           </div>
           <h3>MÔNE EKANG</h3>
@@ -162,13 +134,18 @@
             <span>QR Code</span><span>Digitalisation</span>
           </div>
         </article>
+              <article class="portfolio-card">
+          <div class="portfolio-top"><span class="portfolio-tag">Application Android</span></div>
+          <h3>Daily</h3>
+          <p>Application de gestion des tâches avec un mode Focus.</p>
+          <div class="portfolio-stack"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span></div>
+        </article>
       </div>
     </section>
 
     <section class="about section container" id="about">
-      <div class="about-mark reveal">OL</div>
-      <div class="about-copy reveal">
-        <p class="eyebrow">05 — À PROPOS</p>
+      <div class="about-mark">OL</div>
+      <div class="about-copy">
         <h2>Derrière Ognandji Labs, il y a une passion pour l'informatique.</h2>
         <p>Je suis <strong>Ognandji Junior Arafat</strong>, développeur indépendant et fondateur d'Ognandji Labs.</p>
         <p>Passionné par l'informatique et le développement, j'ai créé Ognandji Labs avec une idée simple : permettre aux entrepreneurs et aux petites entreprises de construire leur propre présence numérique.</p>
@@ -176,25 +153,12 @@
       </div>
     </section>
 
-    <section class="stats section container">
-      <div class="section-heading reveal">
-        <p class="eyebrow">06 — UNE AVENTURE QUI COMMENCE</p>
-        <h2>Construire quelque chose qui compte.</h2>
-      </div>
-      <div class="stats-grid">
-        <div class="stat reveal"><strong>01</strong><span>Fondateur</span></div>
-        <div class="stat reveal"><strong>03</strong><span>Domaines de développement</span></div>
-        <div class="stat reveal"><strong>∞</strong><span>Possibilités à construire</span></div>
-      </div>
-    </section>
-
     <section class="section container" id="faq">
-      <div class="section-heading reveal">
-        <p class="eyebrow">07 — QUESTIONS FRÉQUENTES</p>
+      <div class="section-heading">
         <h2>Avant de vous lancer.</h2>
       </div>
 
-      <div class="faq-list reveal">
+      <div class="faq-list">
         <details class="faq-item">
           <summary>Combien de temps faut-il pour réaliser mon site ?</summary>
           <p>Pour un site vitrine simple, comptez généralement une à deux semaines entre la validation du besoin et la livraison. Les projets plus complets (application avec base de données) prennent plus de temps, discuté ensemble dès le départ.</p>
@@ -219,8 +183,7 @@
     </section>
 
     <section class="cta-section" id="projet">
-      <div class="container cta-inner reveal">
-        <p class="eyebrow">08 — VOTRE PROJET</p>
+      <div class="container cta-inner">
         <h2>Votre projet pourrait être le prochain.</h2>
         <p>Vous avez une idée de site, d'application web ou d'application mobile ? Décrivez votre besoin, je reviens vers vous rapidement.</p>
 
@@ -303,8 +266,8 @@
           </div>
 
           <div class="form-footer">
-            <p class="form-note">* Champs obligatoires — vos informations sont enregistrées de façon sécurisée. Vous pouvez aussi <a href="https://wa.me/24174713255?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener" class="whatsapp-link">écrire directement sur WhatsApp ↗</a>.</p>
-            <button type="submit" class="button button-white">Envoyer ma demande <span>↗</span></button>
+            <p class="form-note">* Champs obligatoires — vos informations sont enregistrées de façon sécurisée. Vous pouvez aussi <a href="https://wa.me/24174713255?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener" class="whatsapp-link">écrire directement sur WhatsApp</a>.</p>
+            <button type="submit" class="button button-white">Envoyer ma demande</button>
           </div>
 
           <p class="form-success" id="formSuccess" role="status" hidden>Merci ! Votre client email va s'ouvrir avec votre demande pré-remplie. Vous pouvez aussi me contacter directement ci-dessous.</p>
@@ -313,14 +276,13 @@
     </section>
 
     <section class="contact section container" id="contact">
-      <div class="section-heading reveal">
-        <p class="eyebrow">CONTACT</p>
+      <div class="section-heading">
         <h2>Une idée ? Parlons-en.</h2>
       </div>
-      <div class="contact-row reveal">
-        <a href="mailto:contact@ognandjilabs.com">ognandjijuniorarafat@gmail.com <span>↗</span></a>
-        <a href="https://wa.me/24174713255?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
-        <a href="#projet">Demander un projet <span>↗</span></a>
+      <div class="contact-row">
+        <a href="mailto:ognandjijuniorarafat@gmail.com">ognandjijuniorarafat@gmail.com</a>
+        <a href="https://wa.me/24174713255?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#projet">Demander un projet</a>
       </div>
     </section>
   </main>
@@ -328,7 +290,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <a class="brand" href="#top"><span>OGNANDJI</span><small>LABS</small></a>
+        <a class="brand" href="#top">ognandji<span>.labs_</span></a>
         <p>Votre idée. Votre présence.</p>
       </div>
       <div class="footer-links">
