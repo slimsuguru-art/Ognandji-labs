@@ -1,0 +1,13 @@
+---
+import { home } from '../site';
+const links = [['Accueil', ''], ['Services', 'services'], ['Produits', 'produits'], ['À propos', 'about'], ['Contact', 'contact']];
+---
+<header class="site-header">
+  <nav class="container navbar" aria-label="Navigation principale">
+    <a class="brand" href={home()} aria-label="Ognandji Labs, accueil">ognandji<span>.labs_</span></a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    <div class="nav-links" id="nav-links">
+      {links.map(([label, anchor]) => <a href={home(anchor)}>{label}</a>)}
+    </div>
+  </nav>
+</header>

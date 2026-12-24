@@ -1,0 +1,13 @@
+---
+const services = [
+  ['Sites web', 'Des sites adaptés à votre activité pour présenter vos offres et renforcer votre présence en ligne.'],
+  ['Applications web', 'Des plateformes et outils accessibles depuis un navigateur, conçus autour de vos besoins.'],
+  ['Applications mobiles', 'Des applications pensées pour vos utilisateurs et leurs usages sur mobile.']
+];
+---
+<section class="section container" id="services">
+  <div class="section-heading"><p class="eyebrow">01 / EXPERTISE</p><h2>Nos domaines de création</h2></div>
+  <div class="card-grid">
+    {services.map(([title, description], i) => <article class="card"><span class="card-number">0{i+1}</span><h3>{title}</h3><p>{description}</p></article>)}
+  </div>
+</section>
