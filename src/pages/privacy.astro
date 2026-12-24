@@ -1,25 +1,8 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Politique de confidentialité de l'application Daily, développée par Ognandji Labs.">
-  <title>Politique de confidentialité — Daily | Ognandji Labs</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body class="privacy-page">
-  <header class="site-header privacy-site-header" id="top">
-    <nav class="navbar container" aria-label="Navigation principale">
-      <a class="brand" href="index.html" aria-label="Ognandji Labs — Accueil">ognandji<span>.labs_</span></a>
-      <a class="privacy-back" href="index.html">Retour au site</a>
-    </nav>
-  </header>
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+---
+<LegalLayout title="Politique de confidentialité — Daily" description="Politique de confidentialité de l’application Android Daily.">
 
-  <main>
     <section class="privacy-hero">
       <div class="container">
         <p class="eyebrow">Daily · Informations légales</p>
@@ -127,20 +110,5 @@
         </section>
       </article>
     </div>
-  </main>
-
-  <footer class="footer privacy-footer">
-    <div class="container footer-inner">
-      <div>
-        <a class="brand" href="index.html">ognandji<span>.labs_</span></a>
-        <p>Votre idée. Votre présence.</p>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">Retour au site</a>
-        <a href="#top">Haut de page</a>
-      </div>
-      <p class="copyright">© 2026 Ognandji Labs. Tous droits réservés.</p>
-    </div>
-  </footer>
-</body>
-</html>
+  
+</LegalLayout>

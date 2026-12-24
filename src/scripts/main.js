@@ -1,5 +1,5 @@
 // --- Connexion Supabase (projet Ognandji Labs) -----------------------
-const getSupabase = async () => (await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')).createClient(
+const getSupabase = async () => (await import(/* @vite-ignore */ 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')).createClient(
   'https://ntvkdoacmiigohhkimcs.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50dmtkb2FjbWlpZ29oaGtpbWNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzNjcxNTYsImV4cCI6MjEwMTk0MzE1Nn0.2OAczo_y16AkFdwt9izR75OO-Qx6gfmazYTXbkqybMY'
 );

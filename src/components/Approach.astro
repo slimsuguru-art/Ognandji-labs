@@ -1,0 +1,15 @@
+---
+const steps = [
+  ['Comprendre', 'Échanger sur votre activité, vos objectifs et les besoins de vos utilisateurs.'],
+  ['Concevoir', 'Définir ensemble la structure et les fonctionnalités utiles.'],
+  ['Développer', 'Construire une solution adaptée au projet et préparer sa livraison.']
+];
+---
+<section class="section band" id="approche">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow">02 / MÉTHODE</p><h2>Notre approche</h2></div>
+    <div class="card-grid">
+      {steps.map(([title, description], i) => <article class="step"><span class="card-number">0{i+1}</span><h3>{title}</h3><p>{description}</p></article>)}
+    </div>
+  </div>
+</section>

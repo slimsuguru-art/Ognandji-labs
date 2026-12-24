@@ -1,0 +1,81 @@
+<section class="section container" id="projet">
+  <div class="section-heading"><p class="eyebrow">CONTACT / PROJET</p><h2>Discutons de votre projet</h2><p>Décrivez votre besoin pour démarrer la conversation.</p></div>
+  <form class="project-form" id="projectForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nom">Nom complet <span class="required">*</span></label>
+              <input type="text" id="nom" name="nom" autocomplete="name" required>
+              <span class="field-error" id="err-nom" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email <span class="required">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <span class="field-error" id="err-email" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="entreprise">Entreprise</label>
+              <input type="text" id="entreprise" name="entreprise" autocomplete="organization">
+            </div>
+            <div class="form-group">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" name="telephone" autocomplete="tel" placeholder="+241 XX XX XX XX">
+              <span class="field-error" id="err-telephone" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="type_projet">Type de projet <span class="required">*</span></label>
+              <select id="type_projet" name="type_projet" required>
+                <option value="" disabled selected>Sélectionnez...</option>
+                <option value="site-web">Site web</option>
+                <option value="application-web">Application web</option>
+                <option value="application-mobile">Application mobile</option>
+                <option value="autre">Autre</option>
+              </select>
+              <span class="field-error" id="err-type_projet" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label for="budget">Budget indicatif</label>
+              <select id="budget" name="budget">
+                <option value="">Non défini</option>
+                <option value="200 000 – 350 000 FCFA">200 000 – 350 000 FCFA</option>
+                <option value="350 000 – 700 000 FCFA">350 000 – 700 000 FCFA</option>
+                <option value="700 000 – 1 500 000 FCFA">700 000 – 1 500 000 FCFA</option>
+                <option value="1 500 000 – 3 000 000 FCFA">1 500 000 – 3 000 000 FCFA</option>
+                <option value="Plus de 3 000 000 FCFA">Plus de 3 000 000 FCFA</option>
+                <option value="À discuter">À discuter</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="delai">Délai souhaité</label>
+              <select id="delai" name="delai">
+                <option value="Flexible">Flexible</option>
+                <option value="Dès que possible">Dès que possible</option>
+                <option value="Sous 1 mois">Sous 1 mois</option>
+                <option value="1 à 3 mois">1 à 3 mois</option>
+                <option value="Plus de 3 mois">Plus de 3 mois</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label for="description">Description du besoin <span class="required">*</span></label>
+            <textarea id="description" name="description" rows="5" required minlength="20" placeholder="Décrivez votre projet, vos objectifs, vos utilisateurs..."></textarea>
+            <span class="field-error" id="err-description" role="alert"></span>
+          </div>
+
+          <div class="form-footer">
+            <p class="form-note">* Champs obligatoires. Vous pouvez aussi <a href="https://wa.me/24174713255?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener" class="whatsapp-link">écrire directement sur WhatsApp</a>.</p>
+            <button type="submit" class="button button-white">Envoyer ma demande</button>
+          </div>
+
+          <p class="form-success" id="formSuccess" role="status" hidden>Merci ! Votre client email va s'ouvrir avec votre demande pré-remplie. Vous pouvez aussi me contacter directement ci-dessous.</p>
+        </form>
+      </section>

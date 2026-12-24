@@ -1,0 +1,17 @@
+---
+import { home, page } from '../site';
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a class="brand" href={home()}>ognandji<span>.labs_</span></a><p>Votre idée. Votre présence.</p></div>
+    <nav aria-label="Navigation de pied de page">
+      <a href={home('services')}>Services</a>
+      <a href={page('daily')}>Daily</a>
+      <a href={home('about')}>À propos</a>
+      <a href={home('contact')}>Contact</a>
+      <a href={page('privacy')}>Confidentialité</a>
+    </nav>
+    <div class="footer-contact"><a href="mailto:ognandjijuniorarafat@gmail.com">Email</a><a href="https://wa.me/24174713255" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+    <p class="copyright">© 2026 Ognandji Labs. Tous droits réservés.</p>
+  </div>
+</footer>

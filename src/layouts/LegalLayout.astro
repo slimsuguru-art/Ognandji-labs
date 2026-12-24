@@ -1,0 +1,8 @@
+---
+import MainLayout from './MainLayout.astro';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<MainLayout title={title} description={description}>
+  <div class="legal-page"><slot /></div>
+</MainLayout>

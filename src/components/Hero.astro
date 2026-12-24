@@ -1,0 +1,23 @@
+---
+import { home } from '../site';
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">OGNANDJI LABS / DIGITAL INNOVATION STUDIO</p>
+      <h1>Nous concevons le numérique de demain.</h1>
+      <p class="hero-copy">Ognandji Labs crée des sites web et des applications web et mobiles pour les entrepreneurs et les petites et moyennes entreprises.</p>
+      <div class="actions"><a class="button primary" href={home('services')}>Découvrir nos services <span>↗</span></a><a class="button secondary" href={home('projet')}>Discuter d'un projet</a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 440 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#334155" stroke-width="1"/></pattern></defs>
+        <rect width="440" height="400" fill="url(#grid)"/>
+        {Array.from({length: 9}, (_, i) => <path d={`M220 ${46+i*12} L${370-i*3} ${133+i*12} L220 ${220+i*12} L${70+i*3} ${133+i*12} Z`} stroke={i === 0 ? '#60a5fa' : '#2563eb'} stroke-width="2" opacity={1-i*.055}/>)}
+        <path d="M220 46V220M70 133V229L220 316L370 229V133" stroke="#60a5fa" stroke-width="1.5"/>
+        <circle cx="220" cy="46" r="4" fill="#93c5fd"/><circle cx="220" cy="316" r="4" fill="#93c5fd"/>
+      </svg>
+      <span class="art-label">OL / SYSTEMS</span>
+    </div>
+  </div>
+</section>
