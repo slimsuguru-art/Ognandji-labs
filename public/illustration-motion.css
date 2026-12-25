@@ -1,0 +1,91 @@
+/* Decorative layers move independently. Motion controls also pause the pseudo-elements. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready :is(.hero-layer, .hero-points, .service-web-lines, .service-web-panel,
+    .service-layer-upper, .service-layer-middle, .service-layer-bottom, .service-mobile-content,
+    .approach-rings, .approach-crosshair, .approach-layer-upper, .approach-layer-lower,
+    .approach-code-brackets, .about-layer, .about-rail, .contact-trace) {
+    transform-box: view-box;
+    transform-origin: center;
+  }
+  .motion-ready .hero-layer, .motion-ready .about-layer {
+    animation: illustration-drift var(--duration, 14s) ease-in-out var(--delay, 0s) infinite;
+  }
+  .motion-ready .hero-points {
+    animation: illustration-turn 18s ease-in-out -5s infinite;
+  }
+  .motion-ready .service-web-lines, .motion-ready .service-layer-middle,
+  .motion-ready .service-mobile-content, .motion-ready .approach-layer-lower {
+    animation: illustration-lift 12s ease-in-out -3s infinite;
+  }
+  .motion-ready .service-web-panel, .motion-ready .service-layer-upper,
+  .motion-ready .approach-layer-upper {
+    animation: illustration-lift 15s ease-in-out -7s infinite;
+  }
+  .motion-ready .service-layer-bottom {
+    animation: illustration-lift 17s ease-in-out -10s infinite;
+  }
+  .motion-ready .approach-rings, .motion-ready .approach-code-brackets {
+    animation: illustration-breathe 13s ease-in-out -4s infinite;
+  }
+  .motion-ready .approach-crosshair {
+    animation: illustration-turn 16s ease-in-out -8s infinite;
+  }
+  .motion-ready .about-rail {
+    animation: illustration-fade 14s ease-in-out -5s infinite;
+  }
+  .motion-ready .contact-trace {
+    animation: illustration-drift 13s ease-in-out -2s infinite;
+  }
+  .motion-ready .trace-two { animation-duration: 16s; animation-delay: -7s }
+  .motion-ready .trace-three { animation-duration: 19s; animation-delay: -11s }
+  .motion-ready .contact-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: illustration-node 9s ease-in-out -2s infinite;
+  }
+  .motion-ready .node-two { animation-duration: 12s; animation-delay: -6s }
+  .motion-ready .anticipation-showcase::before {
+    animation: illustration-grid 20s ease-in-out -4s infinite;
+  }
+  .motion-ready .footer-bottom::before {
+    transform-origin: left center;
+    animation: illustration-rule 18s ease-in-out -6s infinite;
+  }
+  .motion-paused :is(.anticipation-showcase, .footer-bottom)::before,
+  .motion-suspended :is(.anticipation-showcase, .footer-bottom)::before,
+  [data-motion-scope]:not([data-motion-visible])::before {
+    animation-play-state: paused !important;
+  }
+  @keyframes illustration-drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 1 }
+    50% { transform: translate(0, -2px) rotate(0.6deg); opacity: .9 }
+  }
+  @keyframes illustration-lift {
+    0%, 100% { transform: translateY(0) }
+    50% { transform: translateY(-1.5px) }
+  }
+  @keyframes illustration-turn {
+    0%, 100% { transform: rotate(-1.5deg) }
+    50% { transform: rotate(1.5deg) }
+  }
+  @keyframes illustration-breathe {
+    0%, 100% { transform: scale(1); opacity: 1 }
+    50% { transform: scale(1.025); opacity: .88 }
+  }
+  @keyframes illustration-fade {
+    0%, 100% { opacity: 1 }
+    50% { opacity: .75 }
+  }
+  @keyframes illustration-node {
+    0%, 100% { transform: scale(1); opacity: 1 }
+    50% { transform: scale(1.12); opacity: .72 }
+  }
+  @keyframes illustration-grid {
+    0%, 100% { transform: translate(0, 0) }
+    50% { transform: translate(3px, 2px) }
+  }
+  @keyframes illustration-rule {
+    0%, 100% { transform: scaleX(1); opacity: 1 }
+    50% { transform: scaleX(.99); opacity: .8 }
+  }
+}

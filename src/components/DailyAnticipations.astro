@@ -5,7 +5,7 @@ import MotionToggle from './MotionToggle.astro';
 interface Props { variant?: 'showcase' | 'gallery' }
 const { variant = 'showcase' } = Astro.props;
 ---
-<div class:list={['anticipation', 'anticipation-' + variant]}>
+<div class:list={['anticipation', 'anticipation-' + variant]} data-motion-visual={variant === 'showcase' ? '' : undefined}>
   <div class="anticipation-stage" data-motion-visual role="group" aria-label="Les trois états des rappels Daily">
     {anticipationFrames.map(({ file, title, detail, alt }, i) => (
       <figure class="anticipation-frame">
@@ -24,7 +24,8 @@ const { variant = 'showcase' } = Astro.props;
   .anticipation-frame img { display: block; width: min(100%, 280px); height: auto; border-radius: 9% / 4.2% }
   figcaption { color: var(--ink); font-size: 14px; text-align: center }
   figcaption span { display: block; color: var(--blue); font: 600 11px var(--mono); margin-bottom: 4px }
-  .anticipation-showcase { padding: clamp(18px, 3vw, 36px); background-color: #152238; background-image: linear-gradient(#263449 1px, transparent 1px), linear-gradient(90deg, #263449 1px, transparent 1px); background-size: 24px 24px }
+  .anticipation-showcase { position: relative; isolation: isolate; overflow: hidden; padding: clamp(18px, 3vw, 36px); background-color: #152238 }
+  .anticipation-showcase::before { content: ""; position: absolute; inset: -24px; z-index: -1; pointer-events: none; background-image: linear-gradient(#263449 1px, transparent 1px), linear-gradient(90deg, #263449 1px, transparent 1px); background-size: 24px 24px }
   .anticipation-showcase .anticipation-stage { grid-template-columns: minmax(0, 1fr) }
   .anticipation-showcase .anticipation-frame img { width: min(100%, 300px) }
   .anticipation-showcase figcaption { color: #e2e8f0 }

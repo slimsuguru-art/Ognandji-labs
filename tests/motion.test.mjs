@@ -97,7 +97,7 @@ test('Daily cycles through the three supplied frames with a crossfade', async ()
   } finally { await page.close(); }
 });
 
-test('approach rotation and hover translation coexist', async () => {
+test('approach layer motion and hover translation coexist', async () => {
   const page = await open();
   try {
     const step = page.locator('.approach-step').first();
@@ -105,10 +105,10 @@ test('approach rotation and hover translation coexist', async () => {
     const icon = step.locator('.approach-graphic');
     await step.hover();
     await page.waitForTimeout(300);
-    assert.equal(await icon.evaluate(el => getComputedStyle(el).animationName), 'graphic-turn');
+    assert.equal(await step.locator('.approach-crosshair').evaluate(el => getComputedStyle(el).animationName), 'illustration-turn');
     assert.equal(await icon.evaluate(el => getComputedStyle(el).opacity), '1');
     const y = await wrapper.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m42);
-    assert.ok(y < -2, 'the wrapper translates while the SVG rotates');
+    assert.ok(y < -2, 'the wrapper translates independently of the SVG layers');
   } finally { await page.close(); }
 });
 
@@ -205,5 +205,62 @@ test('reduced motion keeps icon states without animated transitions', async () =
     await summary.click();
     assert.equal(await page.locator('.faq-item').first().getAttribute('open'), '');
     assert.equal(await summary.evaluate(el => getComputedStyle(el, '::after').transitionDuration), '0s');
+  } finally { await page.close(); }
+});
+
+
+test('decorative layers have independent seamless cycles on desktop and mobile', async () => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844, touch: true }]) {
+    const page = await open(viewport);
+    try {
+      const layers = ['.hero-layer', '.hero-points', '.service-web-lines', '.service-web-panel',
+        '.service-layer-upper', '.service-layer-middle', '.service-layer-bottom', '.service-mobile-content',
+        '.approach-rings', '.approach-crosshair', '.approach-layer-upper', '.approach-layer-lower',
+        '.approach-code-brackets', '.about-layer', '.about-rail', '.contact-trace', '.contact-node'];
+      for (const selector of layers) {
+        const result = await page.locator(selector).first().evaluate(el => {
+          const animation = el.getAnimations()[0];
+          if (!animation) return null;
+          animation.pause();
+          const { duration, delay } = animation.effect.getTiming();
+          const sample = time => {
+            animation.currentTime = delay + duration + time;
+            const style = getComputedStyle(el);
+            return [style.transform, style.opacity];
+          };
+          const start = sample(0), middle = sample(duration / 2), end = sample(duration);
+          return { duration, start, middle, end, iterations: animation.effect.getTiming().iterations === Infinity };
+        });
+        assert.ok(result, selector + ' must animate');
+        assert.ok(result.duration >= 4000 && result.duration <= 20000, selector);
+        assert.ok(result.iterations, selector);
+        assert.deepEqual(result.start, result.end, selector + ' loop boundary');
+        assert.notDeepEqual(result.start, result.middle, selector + ' movement');
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      for (const selector of ['.anticipation-showcase', '.footer-bottom']) {
+        assert.notEqual(await page.locator(selector).first().evaluate(el => getComputedStyle(el, '::before').animationName), 'none');
+      }
+    } finally { await page.close(); }
+  }
+});
+
+test('decorative motion respects reduced motion and global pause', async () => {
+  const reduced = await open({ reducedMotion: 'reduce' });
+  try {
+    assert.equal(await reduced.locator('.hero-layer').first().evaluate(el => getComputedStyle(el).animationName), 'none');
+    assert.equal(await reduced.locator('.footer-bottom').evaluate(el => getComputedStyle(el, '::before').animationName), 'none');
+    assert.equal(await reduced.locator('.anticipation-showcase').evaluate(el => getComputedStyle(el, '::before').animationName), 'none');
+  } finally { await reduced.close(); }
+  const page = await open({ noObserver: true });
+  try {
+    const layer = page.locator('.hero-layer').first();
+    await page.waitForFunction(() => document.querySelector('.hero-art').hasAttribute('data-motion-visible'));
+    await page.locator('[data-motion-toggle]').first().click();
+    assert.equal(await layer.evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
+    await page.locator('[data-motion-toggle]').first().click();
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForFunction(() => document.querySelector('.hero-art').hasAttribute('data-motion-visible'));
+    assert.equal(await layer.evaluate(el => getComputedStyle(el).animationPlayState), 'running');
   } finally { await page.close(); }
 });

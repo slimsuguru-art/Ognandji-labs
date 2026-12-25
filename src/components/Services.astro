@@ -30,17 +30,20 @@ const services = [
           <span class="service-index">OL / 0{i + 1}</span>
           {i === 0 && <svg viewBox="0 0 120 88" fill="none">
             <rect x="10" y="10" width="100" height="68" rx="6" />
-            <path d="M10 27h100M22 19h2m7 0h2m7 0h2M23 40h36M23 49h52M23 58h27" />
-            <rect class="icon-window-panel" x="81" y="39" width="17" height="22" rx="2" />
+            <path d="M10 27h100M22 19h2m7 0h2m7 0h2" />
+            <g class="service-web-lines"><path d="M23 40h36M23 49h52M23 58h27" /></g>
+            <g class="service-web-panel"><rect class="icon-window-panel" x="81" y="39" width="17" height="22" rx="2" /></g>
           </svg>}
           {i === 1 && <svg viewBox="0 0 120 88" fill="none">
-            <path class="icon-layer-top" d="m60 8 45 23-45 23L15 31 60 8Z" />
-            <path d="m15 43 45 23 45-23M15 55l45 23 45-23M60 31l14-7M46 31l14 7" />
-            <circle cx="60" cy="31" r="4" />
+            <g class="service-layer-upper"><path class="icon-layer-top" d="m60 8 45 23-45 23L15 31 60 8Z" /><circle cx="60" cy="31" r="4" /></g>
+            <g class="service-layer-middle"><path d="m15 43 45 23 45-23" /></g>
+            <g class="service-layer-bottom"><path d="M15 55l45 23 45-23" /></g>
+            <path d="M60 31l14-7M46 31l14 7" />
           </svg>}
           {i === 2 && <svg viewBox="0 0 120 88" fill="none">
             <rect x="37" y="5" width="46" height="78" rx="8" />
-            <path d="M37 17h46M37 69h46M54 11h12M50 31h20M50 40h20M50 49h12" />
+            <path d="M37 17h46M37 69h46M54 11h12" />
+            <g class="service-mobile-content"><path d="M50 31h20M50 40h20M50 49h12" /></g>
             <circle class="icon-mobile-home" cx="60" cy="76" r="2" />
           </svg>}
         </div>

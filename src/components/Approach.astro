@@ -19,17 +19,17 @@ const steps = [
             <span class="approach-graphic-motion">
             <svg class="approach-graphic" viewBox="0 0 90 66" fill="none">
               {i === 0 && <>
-                <circle cx="39" cy="33" r="23" /><circle cx="39" cy="33" r="13" />
-                <path d="M39 4v12M39 50v12M10 33h12M56 33h23" />
+                <g class="approach-rings"><circle cx="39" cy="33" r="23" /><circle cx="39" cy="33" r="13" /></g>
+                <g class="approach-crosshair"><path d="M39 4v12M39 50v12M10 33h12M56 33h23" /></g>
                 <circle class="icon-target-core" cx="39" cy="33" r="3" />
               </>}
               {i === 1 && <>
-                <path class="icon-layer-top" d="m45 5 34 19-34 19L11 24 45 5Z" />
-                <path d="m11 35 34 19 34-19M11 46l34 19 34-19M45 5v38" />
+                <g class="approach-layer-upper"><path class="icon-layer-top" d="m45 5 34 19-34 19L11 24 45 5Z" /></g>
+                <g class="approach-layer-lower"><path d="m11 35 34 19 34-19M11 46l34 19 34-19" /></g><path d="M45 5v38" />
               </>}
               {i === 2 && <>
                 <rect x="10" y="9" width="70" height="48" rx="5" />
-                <path d="m31 23-10 10 10 10m28-20 10 10-10 10" />
+                <g class="approach-code-brackets"><path d="m31 23-10 10 10 10m28-20 10 10-10 10" /></g>
                 <path class="icon-code-slash" d="M48 20l-7 26" />
               </>}
             </svg>
