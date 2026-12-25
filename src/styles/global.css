@@ -12,7 +12,8 @@
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: 90px }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 Inter, Arial, sans-serif }
-body.menu-open { overflow: hidden }
+img, svg { max-width: 100% }
+img { height: auto }
 [hidden] { display: none !important }
 a { color: inherit; text-underline-offset: 3px }
 button, input, select, textarea { font: inherit }
@@ -35,13 +36,14 @@ h3 { font-size: 24px }
 .menu-toggle { display: none; border: 1px solid #475569; border-radius: 8px; background: transparent; color: white; width: 44px; height: 44px; cursor: pointer }
 .menu-toggle span { display: block; width: 22px; height: 2px; background: currentColor; margin: 5px auto }
 .hero { background: var(--night); color: white; padding: clamp(52px, 8vw, 108px) 0 }
-.hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(28px, 5vw, 72px); align-items: center }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(28px, 5vw, 72px); align-items: center }
+.hero-grid > *, .card-grid > *, .services-grid > *, .portfolio-grid > *, .form-group { min-width: 0 }
 .eyebrow, .card-number, .art-label, .portfolio-tag, .portfolio-stack, .copyright { font-family: var(--mono) }
 .eyebrow { color: var(--blue); font-size: 12px; font-weight: 600; letter-spacing: .08em; margin-bottom: 16px }
 .hero .eyebrow { color: #93c5fd }
 .hero-copy { color: #cbd5e1; font-size: clamp(17px, 1.6vw, 20px); max-width: 620px; margin: 24px 0 30px }
 .actions { gap: 12px }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid transparent; border-radius: 8px; padding: 13px 19px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; max-width: 100%; border: 1px solid transparent; border-radius: 8px; padding: 13px 19px; font-size: 15px; font-weight: 600; text-decoration: none; text-align: center; cursor: pointer }
 .primary { background: var(--blue); color: white }
 .primary:hover { background: #1d4ed8 }
 .secondary { color: white; border-color: #64748b }
@@ -109,7 +111,7 @@ h3 { font-size: 24px }
 .privacy-lead { color: var(--muted); max-width: 720px; margin-top: 16px; font-size: 18px }
 .privacy-updated { color: var(--muted); margin-top: 20px; font-size: 14px }
 .privacy-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 60px; padding-block: 42px 70px; align-items: start }
-.privacy-toc { position: sticky; top: 94px }
+.privacy-toc { position: sticky; top: 94px; max-height: calc(100dvh - 110px); overflow-y: auto }
 .privacy-toc h2 { font-size: 18px; margin-bottom: 12px }
 .privacy-toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
 .privacy-toc li { border-bottom: 1px solid var(--line) }
@@ -135,23 +137,60 @@ h3 { font-size: 24px }
 .preview span { display: inline-block; background: var(--blue); color: white; padding: 6px 10px; border-radius: 6px }
 .preview div { height: 20px; background: var(--line); margin-top: 10px; border-radius: 5px }
 @media (max-width: 860px) {
-  .menu-toggle { display: block }
-  .nav-links { display: none; position: fixed; inset: 72px 0 auto; background: var(--night); padding: 20px; flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid #334155 }
-  .nav-links.open { display: flex }
-  .nav-links a { padding: 12px 0 }
+  .menu-toggle { display: block; flex: 0 0 44px }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; right: 0;
+    max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain;
+    background: var(--night); padding: 10px max(20px, calc((100% - 1160px) / 2)) 18px;
+    flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid #334155;
+    visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  }
+  .nav-links.open { visibility: visible; opacity: 1; transform: none; pointer-events: auto }
+  .nav-links a { display: flex; align-items: center; min-height: 44px; padding: 10px 0; border-bottom: 1px solid #334155 }
+  .site-header :focus-visible { outline-color: #93c5fd }
   .hero-grid, .preview-wrap, .about, .privacy-layout { grid-template-columns: minmax(0, 1fr) }
+  .hero h1 { font-size: clamp(34px, 8vw, 62px) }
+  .hero-copy { font-size: clamp(16px, 2.5vw, 19px); margin: 18px 0 24px }
   .hero-art { max-width: 500px; width: 100%; justify-self: center }
-  .card-grid, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .privacy-toc { position: static }
-  .privacy-toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px }
+  .card-grid, .services-grid { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)) }
+  .privacy-layout { gap: 32px; padding-block: 32px 56px }
+  .privacy-toc { position: static; max-height: none; overflow: visible }
+  .privacy-toc ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 16px }
   .daily-symbol { width: 140px; justify-self: start }
+  .about { gap: 24px }
+}
+@media (min-width: 701px) and (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px }
+  .hero h1 { font-size: clamp(38px, 5.7vw, 50px) }
+  .hero-art { width: 100% }
+  .daily-symbol { width: min(200px, 75%); justify-self: center }
 }
 @media (max-width: 560px) {
   .container { width: calc(100% - 28px) }
   .card-grid, .services-grid, .portfolio-grid, .form-row, .privacy-toc ol, .product-card { grid-template-columns: minmax(0, 1fr) }
   .hero { padding-block: 44px }
+  .hero h1 { font-size: clamp(32px, 9vw, 48px) }
+  h2 { font-size: clamp(26px, 7vw, 36px) }
+  .section { padding-block: 48px }
+  .section-heading { margin-bottom: 24px }
+  .card, .service-card, .portfolio-card, .step { padding: 20px }
   .product-mark { width: 100px }
-  .form-row { gap: 4px }
-  .actions { align-items: stretch; flex-direction: column }
+  .form-row { gap: 4px; margin-bottom: 8px }
+  .actions { align-items: stretch; gap: 10px }
+  .actions .button { flex: 1 1 170px }
+  .privacy-hero { padding: 42px 0 30px }
+  .privacy-hero h1 { font-size: clamp(32px, 9vw, 42px) }
+  .privacy-lead { font-size: 16px }
+  .privacy-section, .privacy-intro { padding-bottom: 22px; margin-bottom: 22px }
+  .privacy-section ul { padding-left: 20px }
+  .footer-grid, .footer-grid nav, .footer-contact { flex-direction: column; align-items: flex-start; gap: 12px }
+  .contact-row, .footer-grid { overflow-wrap: anywhere }
+  .form-footer { align-items: stretch; flex-direction: column }
+  .form-footer .button { width: 100% }
+  .gallery-empty { padding: 20px }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .nav-links { transition: none }
+}
