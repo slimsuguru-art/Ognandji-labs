@@ -1,10 +1,37 @@
 ---
 import { page } from '../site';
+import { base } from '../site';
+import { screenshots } from '../data/daily';
 ---
 <section class="section container" id="produits">
   <div class="section-heading"><p class="eyebrow">03 / PRODUITS</p><h2>Un produit signé Ognandji Labs</h2></div>
-  <article class="product-card">
-    <div><p class="eyebrow">APPLICATION ANDROID</p><h3>Daily</h3><p>Votre quotidien, mieux organisé. Une application de gestion des tâches, des objectifs et du suivi de votre activité.</p><a class="button primary" href={page('daily')}>Découvrir Daily <span>↗</span></a></div>
-    <div class="product-mark" aria-hidden="true">D<span>.</span></div>
+  <article class="daily-showcase">
+    <div class="daily-showcase-copy">
+      <p class="eyebrow">PRODUIT / APPLICATION ANDROID</p>
+      <h3>Daily</h3>
+      <p class="daily-tagline">Votre quotidien, mieux organisé.</p>
+      <p>Daily réunit la gestion des tâches, les objectifs et le suivi de votre activité dans une application Android.</p>
+      <ul class="daily-features" aria-label="Fonctionnalités de Daily">
+        {['Aujourd’hui', 'Planning', 'Objectifs', 'Stats', 'Historique'].map(feature => <li>{feature}</li>)}
+      </ul>
+      <a class="button primary" href={page('daily')}>Découvrir Daily <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="daily-showcase-visual">
+      {screenshots.length > 0 ? (
+        <figure class="daily-showcase-image">
+          <img src={`${base}/images/daily/${screenshots[0].file}`} alt={screenshots[0].alt} loading="lazy" />
+        </figure>
+      ) : (
+        <div class="daily-placeholder">
+          <div class="daily-placeholder-art" aria-hidden="true">
+            <svg viewBox="0 0 220 160" fill="none">
+              {Array.from({ length: 5 }, (_, i) => <rect x={44 + i * 7} y={20 + i * 7} width={132 - i * 14} height={120 - i * 14} rx="14" />)}
+            </svg>
+            <span>D<span>.</span></span>
+          </div>
+          <p>Emplacement des captures réelles</p>
+        </div>
+      )}
+    </div>
   </article>
 </section>

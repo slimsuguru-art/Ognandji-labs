@@ -4,22 +4,7 @@ const getSupabase = async () => (await import(/* @vite-ignore */ 'https://cdn.js
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50dmtkb2FjbWlpZ29oaGtpbWNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzNjcxNTYsImV4cCI6MjEwMTk0MzE1Nn0.2OAczo_y16AkFdwt9izR75OO-Qx6gfmazYTXbkqybMY'
 );
 
-const menuToggle = document.querySelector('.menu-toggle');
-const navLinks = document.querySelector('.nav-links');
-
-menuToggle?.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  document.body.classList.toggle('menu-open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-});
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    document.body.classList.remove('menu-open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-  });
-});
+import './navigation.js';
 
 // --- Téléphone de démonstration ---
 const tabs = document.querySelectorAll('[data-show]');

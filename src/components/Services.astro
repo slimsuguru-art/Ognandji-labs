@@ -1,13 +1,58 @@
 ---
 const services = [
-  ['Sites web', 'Des sites adaptés à votre activité pour présenter vos offres et renforcer votre présence en ligne.'],
-  ['Applications web', 'Des plateformes et outils accessibles depuis un navigateur, conçus autour de vos besoins.'],
-  ['Applications mobiles', 'Des applications pensées pour vos utilisateurs et leurs usages sur mobile.']
+  {
+    title: 'Sites web',
+    description: 'Une présence en ligne claire et adaptée à votre activité, de la première visite à la prise de contact.',
+    solutions: ['Sites vitrines', 'Sites institutionnels', 'Pages de présentation']
+  },
+  {
+    title: 'Applications web',
+    description: 'Des interfaces accessibles depuis un navigateur pour simplifier vos processus et vos usages.',
+    solutions: ['Outils métiers', 'Plateformes web', 'Tableaux de bord']
+  },
+  {
+    title: 'Applications mobiles',
+    description: 'Des applications pensées pour les usages sur mobile, avec des parcours simples à prendre en main.',
+    solutions: ['Applications Android', 'Interfaces mobiles', 'Outils de productivité']
+  }
 ];
 ---
-<section class="section container" id="services">
-  <div class="section-heading"><p class="eyebrow">01 / EXPERTISE</p><h2>Nos domaines de création</h2></div>
-  <div class="card-grid">
-    {services.map(([title, description], i) => <article class="card"><span class="card-number">0{i+1}</span><h3>{title}</h3><p>{description}</p></article>)}
+<section class="section container services-section" id="services">
+  <div class="section-heading">
+    <p class="eyebrow">01 / EXPERTISE</p>
+    <h2>Nos domaines de création</h2>
+    <p>Trois domaines complémentaires pour donner forme à vos projets numériques.</p>
+  </div>
+  <div class="services-showcase">
+    {services.map(({ title, description, solutions }, i) => (
+      <article class="service-showcase-card">
+        <div class="service-visual" aria-hidden="true">
+          <span class="service-index">OL / 0{i + 1}</span>
+          {i === 0 && <svg viewBox="0 0 120 88" fill="none">
+            <rect x="10" y="10" width="100" height="68" rx="6" />
+            <path d="M10 27h100M22 19h2m7 0h2m7 0h2M23 40h36M23 49h52M23 58h27" />
+            <rect x="81" y="39" width="17" height="22" rx="2" />
+          </svg>}
+          {i === 1 && <svg viewBox="0 0 120 88" fill="none">
+            <path d="m60 8 45 23-45 23L15 31 60 8Z" />
+            <path d="m15 43 45 23 45-23M15 55l45 23 45-23M60 31l14-7M46 31l14 7" />
+            <circle cx="60" cy="31" r="4" />
+          </svg>}
+          {i === 2 && <svg viewBox="0 0 120 88" fill="none">
+            <rect x="37" y="5" width="46" height="78" rx="8" />
+            <path d="M37 17h46M37 69h46M54 11h12M50 31h20M50 40h20M50 49h12" />
+            <circle cx="60" cy="76" r="2" />
+          </svg>}
+        </div>
+        <div class="service-content">
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <div class="service-solutions">
+            <span class="solutions-label">SOLUTIONS</span>
+            <ul>{solutions.map(solution => <li>{solution}</li>)}</ul>
+          </div>
+        </div>
+      </article>
+    ))}
   </div>
 </section>
