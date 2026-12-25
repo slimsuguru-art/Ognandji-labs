@@ -2,6 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import { page, base } from '../site';
 import { screenshots, androidUrl } from '../data/daily';
+import DailyAnticipations from '../components/DailyAnticipations.astro';
 const features = [
   ['Aujourd’hui', 'Retrouvez les tâches du jour dans un même espace.'],
   ['Planning', 'Consultez les tâches prévues et leurs dates.'],
@@ -37,7 +38,8 @@ const features = [
       <div class="section-heading"><p class="eyebrow">02 / GALERIE</p><h2>Découvrir l’application</h2></div>
       {screenshots.length > 0 ? <div class="gallery">
         {screenshots.map(({ file, alt }) => <figure><img src={`${base}/images/daily/${file}`} alt={alt} loading="lazy" /></figure>)}
-      </div> : <div class="gallery-empty"><p>Les captures de l’application seront disponibles ici prochainement.</p></div>}
+      </div> : null}
+      <DailyAnticipations variant="gallery" />
     </div>
   </section>
   <section class="section container">

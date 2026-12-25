@@ -1,14 +1,7 @@
 /* Motion is opt-in. All content remains visible without animation support. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-grid > :first-child {
-    animation: hero-enter .65s ease-out both;
-  }
   .hero-art svg {
     animation: hero-art-enter .8s ease-out both;
-  }
-  @keyframes hero-enter {
-    from { opacity: .8; transform: translateY(12px) }
-    to { opacity: 1; transform: none }
   }
   @keyframes hero-art-enter {
     from { opacity: .75; transform: translateY(10px) scale(.985) }
@@ -57,4 +50,87 @@
   .approach-step:hover .approach-graphic { transform: translateY(-3px) }
   .button:active { transform: translateY(1px) }
   .site-footer a:active, .nav-links a:active { color: #93c5fd }
+
+  /* Animate the illustrations independently of their accompanying text. */
+  .motion-ready .hero-shapes,
+  .motion-ready .hero-shapes path,
+  .motion-ready .service-visual svg,
+  .motion-ready .approach-graphic,
+  .motion-ready .about-graphic svg,
+  .motion-ready .contact-art path {
+    transform-box: view-box;
+    transform-origin: center;
+  }
+  .motion-ready .hero-shapes { animation: shape-depth 12s ease-in-out infinite alternate }
+  .motion-ready .hero-shapes path:nth-child(3n) { animation: shape-detail 9s ease-in-out -3s infinite alternate }
+  .motion-ready .service-visual svg { animation: graphic-float 8s ease-in-out infinite alternate }
+  .motion-ready .service-showcase-card:nth-child(2) .service-visual svg { animation-duration: 10s; animation-delay: -4s }
+  .motion-ready .service-showcase-card:nth-child(3) .service-visual svg { animation-duration: 9s; animation-delay: -6s }
+  .motion-ready .approach-graphic { animation: graphic-turn 11s ease-in-out infinite alternate }
+  .motion-ready .approach-step:nth-child(2) .approach-graphic { animation-delay: -4s }
+  .motion-ready .approach-step:nth-child(3) .approach-graphic { animation-delay: -7s }
+  .motion-ready .about-graphic svg { animation: graphic-float 12s ease-in-out infinite alternate }
+  .motion-ready .contact-art path { animation: line-depth 10s ease-in-out infinite alternate }
+  @keyframes shape-depth {
+    from { transform: translateY(0) }
+    to { transform: translateY(-4px) scale(1.012) }
+  }
+  @keyframes shape-detail {
+    from { opacity: .65; transform: translateY(0) }
+    to { opacity: .9; transform: translateY(3px) }
+  }
+  @keyframes graphic-float {
+    from { translate: 0 0 }
+    to { translate: 0 -4px }
+  }
+  @keyframes graphic-turn {
+    from { transform: rotate(-2deg) }
+    to { transform: rotate(2deg) }
+  }
+  @keyframes line-depth {
+    from { transform: translateX(0) }
+    to { transform: translateX(3px) }
+  }
+  @supports (animation-timeline: view()) {
+    .approach { view-timeline-name: --approach-view }
+    .approach-steps::before {
+      transform-origin: left center;
+      animation-name: connection-enter;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --approach-view;
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes connection-enter {
+      from { transform: scaleX(.05) }
+      to { transform: scaleX(1) }
+    }
+    @media (max-width: 760px) {
+      .approach-steps::before { transform-origin: center top; animation-name: connection-enter-mobile }
+      @keyframes connection-enter-mobile {
+        from { transform: scaleY(.05) }
+        to { transform: scaleY(1) }
+      }
+    }
+  }
+  .motion-paused [data-motion-scope] *,
+  .motion-suspended [data-motion-scope] *,
+  [data-motion-scope]:not([data-motion-visible]) * { animation-play-state: paused !important }
+}
+
+.motion-toggle {
+  border: 1px solid currentColor;
+  border-radius: 7px;
+  background: transparent;
+  color: #bfdbfe;
+  padding: 7px 10px;
+  font: 500 12px/1.4 Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+.motion-toggle:hover { color: white; background: #243247 }
+.motion-toggle[aria-pressed="true"] { color: #101827; background: #bfdbfe }
+.motion-toggle:focus-visible { outline-color: #93c5fd }
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle { display: none }
 }
