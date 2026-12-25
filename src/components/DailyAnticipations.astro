@@ -1,0 +1,54 @@
+---
+import { base } from '../site';
+import MotionToggle from './MotionToggle.astro';
+interface Props { variant?: 'showcase' | 'gallery' }
+const { variant = 'showcase' } = Astro.props;
+const frames = [
+  { file: 'replie', title: 'Replié', detail: 'Une seule ligne', alt: 'Rappel affiché sur une ligne dans le formulaire Daily.' },
+  { file: 'choix-rapides', title: 'Déplié', detail: 'Choix rapides', alt: 'Options rapides de rappel affichées dans le formulaire Daily.' },
+  { file: 'personnalise', title: 'Personnalisé', detail: 'Durée personnalisée', alt: 'Réglage de la durée personnalisée d’un rappel dans Daily.' }
+];
+---
+<div class:list={['anticipation', 'anticipation-' + variant]}>
+  <div class="anticipation-stage" data-motion-visual role="group" aria-label="Les trois états des rappels Daily">
+    {frames.map(({ file, title, detail, alt }, i) => (
+      <figure class="anticipation-frame">
+        <img src={`${base}/images/daily/anticipation-${file}.webp`} alt={alt} width="780" height="1688" loading="lazy" decoding="async" />
+        <figcaption><span>0{i + 1} / 03</span><strong>{title}</strong> · {detail}</figcaption>
+      </figure>
+    ))}
+  </div>
+  {variant === 'showcase' && <div class="anticipation-controls"><MotionToggle /></div>}
+</div>
+
+<style>
+  .anticipation { min-width: 0 }
+  .anticipation-stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start }
+  .anticipation-frame { min-width: 0; display: grid; justify-items: center; gap: 10px }
+  .anticipation-frame img { display: block; width: min(100%, 280px); height: auto; border-radius: 9% / 4.2% }
+  figcaption { color: var(--ink); font-size: 14px; text-align: center }
+  figcaption span { display: block; color: var(--blue); font: 600 11px var(--mono); margin-bottom: 4px }
+  .anticipation-showcase { padding: clamp(18px, 3vw, 36px); background-color: #152238; background-image: linear-gradient(#263449 1px, transparent 1px), linear-gradient(90deg, #263449 1px, transparent 1px); background-size: 24px 24px }
+  .anticipation-showcase .anticipation-stage { grid-template-columns: minmax(0, 1fr) }
+  .anticipation-showcase .anticipation-frame img { width: min(100%, 300px) }
+  .anticipation-showcase figcaption { color: #e2e8f0 }
+  .anticipation-showcase figcaption span { color: #93c5fd }
+  .anticipation-controls { text-align: center; margin-top: 14px }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.motion-ready) .anticipation-showcase .anticipation-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 }
+    :global(.motion-ready) .anticipation-showcase .anticipation-frame {
+      grid-area: 1 / 1;
+      animation: anticipation-cycle 15s ease-in-out infinite both;
+    }
+    :global(.motion-ready) .anticipation-showcase .anticipation-frame:nth-child(2) { animation-delay: -10s }
+    :global(.motion-ready) .anticipation-showcase .anticipation-frame:nth-child(3) { animation-delay: -5s }
+  }
+  @keyframes anticipation-cycle {
+    0%, 28% { opacity: 1; transform: scale(1) }
+    33.333%, 95% { opacity: 0; transform: scale(.98) }
+    100% { opacity: 1; transform: scale(1) }
+  }
+  @media (max-width: 560px) {
+    .anticipation-gallery .anticipation-stage { grid-template-columns: minmax(0, 1fr); gap: 24px }
+  }
+</style>

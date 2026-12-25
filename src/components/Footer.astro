@@ -1,5 +1,6 @@
 ---
 import { home, page } from '../site';
+import MotionToggle from './MotionToggle.astro';
 ---
 <footer class="site-footer">
   <div class="container footer-content">
@@ -29,6 +30,7 @@ import { home, page } from '../site';
     <div class="footer-bottom">
       <p>© 2026 Ognandji Labs. Tous droits réservés.</p>
       <span>OGNANDJI LABS / STUDIO</span>
+      <MotionToggle />
     </div>
   </div>
 </footer>
@@ -47,6 +49,7 @@ import { home, page } from '../site';
   .site-footer :focus-visible { outline-color: #93c5fd }
   .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; border-top: 1px solid #334155; padding-top: 18px; color: #94a3b8; font-size: 13px }
   .footer-bottom span { font: 11px var(--mono); letter-spacing: .06em }
+  .footer-bottom :global(.motion-toggle) { color: #bfdbfe }
   @media (max-width: 700px) {
     .footer-main { grid-template-columns: minmax(0, 1fr); gap: 28px }
     .footer-bottom { align-items: flex-start; flex-direction: column }
