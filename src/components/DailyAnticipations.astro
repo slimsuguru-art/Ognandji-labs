@@ -1,19 +1,15 @@
 ---
 import { base } from '../site';
+import { anticipationFrames } from '../data/daily';
 import MotionToggle from './MotionToggle.astro';
 interface Props { variant?: 'showcase' | 'gallery' }
 const { variant = 'showcase' } = Astro.props;
-const frames = [
-  { file: 'replie', title: 'Replié', detail: 'Une seule ligne', alt: 'Rappel affiché sur une ligne dans le formulaire Daily.' },
-  { file: 'choix-rapides', title: 'Déplié', detail: 'Choix rapides', alt: 'Options rapides de rappel affichées dans le formulaire Daily.' },
-  { file: 'personnalise', title: 'Personnalisé', detail: 'Durée personnalisée', alt: 'Réglage de la durée personnalisée d’un rappel dans Daily.' }
-];
 ---
 <div class:list={['anticipation', 'anticipation-' + variant]}>
   <div class="anticipation-stage" data-motion-visual role="group" aria-label="Les trois états des rappels Daily">
-    {frames.map(({ file, title, detail, alt }, i) => (
+    {anticipationFrames.map(({ file, title, detail, alt }, i) => (
       <figure class="anticipation-frame">
-        <img src={`${base}/images/daily/anticipation-${file}.webp`} alt={alt} width="780" height="1688" loading="lazy" decoding="async" />
+        <img src={`${base}/images/daily/${file}`} alt={alt} width="780" height="1688" loading="lazy" decoding="async" />
         <figcaption><span>0{i + 1} / 03</span><strong>{title}</strong> · {detail}</figcaption>
       </figure>
     ))}

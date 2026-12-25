@@ -16,6 +16,7 @@ const steps = [
         <li class="approach-step">
           <div class="approach-visual" aria-hidden="true">
             <span class="approach-number">0{i + 1}</span>
+            <span class="approach-graphic-motion">
             <svg class="approach-graphic" viewBox="0 0 90 66" fill="none">
               {i === 0 && <>
                 <circle cx="39" cy="33" r="23" /><circle cx="39" cy="33" r="13" />
@@ -31,6 +32,7 @@ const steps = [
                 <path d="m31 23-10 10 10 10m28-20 10 10-10 10M48 20l-7 26" />
               </>}
             </svg>
+            </span>
           </div>
           <h3>{title}</h3>
           <p>{description}</p>
@@ -105,20 +107,27 @@ const steps = [
     font: 600 clamp(46px, 6vw, 82px)/1 var(--mono);
     letter-spacing: -.09em;
   }
-  .approach-graphic {
+  .approach-graphic-motion {
     width: clamp(52px, 7vw, 100px);
+    display: block;
+    transition: transform .22s ease;
+  }
+  .approach-graphic {
+    display: block;
+    width: 100%;
     height: auto;
     stroke: #60a5fa;
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
     opacity: .8;
-    transition: transform .22s ease, opacity .22s ease;
+    transition: opacity .22s ease;
   }
   .approach-step h3 { font-size: clamp(23px, 2.6vw, 36px); margin-bottom: 12px }
   .approach-step p { color: #cbd5e1; max-width: 390px }
   @media (hover: hover) {
-    .approach-step:hover .approach-graphic { transform: translateY(-3px); opacity: 1 }
+    .approach-step:hover .approach-graphic-motion { transform: translateY(-3px) }
+    .approach-step:hover .approach-graphic { opacity: 1 }
   }
   @media (max-width: 760px) {
     .approach-steps {
@@ -132,10 +141,10 @@ const steps = [
     .approach-step::before { top: 9px; left: -28px }
     .approach-visual { margin-bottom: 8px }
     .approach-number { font-size: 48px }
-    .approach-graphic { width: 68px }
+    .approach-graphic-motion { width: 68px }
   }
   @media (prefers-reduced-motion: reduce) {
-    .approach-graphic { transition: none }
-    .approach-step:hover .approach-graphic { transform: none }
+    .approach-graphic, .approach-graphic-motion { transition: none }
+    .approach-step:hover .approach-graphic-motion { transform: none }
   }
 </style>
