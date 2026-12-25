@@ -1,0 +1,60 @@
+/* Motion is opt-in. All content remains visible without animation support. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-grid > :first-child {
+    animation: hero-enter .65s ease-out both;
+  }
+  .hero-art svg {
+    animation: hero-art-enter .8s ease-out both;
+  }
+  @keyframes hero-enter {
+    from { opacity: .8; transform: translateY(12px) }
+    to { opacity: 1; transform: none }
+  }
+  @keyframes hero-art-enter {
+    from { opacity: .75; transform: translateY(10px) scale(.985) }
+    to { opacity: 1; transform: none }
+  }
+
+  @supports (animation-timeline: view()) {
+    .section-heading,
+    .approach-heading,
+    .about-heading,
+    .about-content,
+    .service-showcase-card,
+    .approach-step,
+    .daily-showcase,
+    .faq-item,
+    .footer-main {
+      animation-name: content-enter;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .service-showcase-card:nth-child(2),
+    .approach-step:nth-child(2) { animation-range: entry 0% entry 43% }
+    .service-showcase-card:nth-child(3),
+    .approach-step:nth-child(3) { animation-range: entry 0% entry 50% }
+    @keyframes content-enter {
+      from { opacity: .78; translate: 0 14px }
+      to { opacity: 1; translate: 0 0 }
+    }
+  }
+
+  .service-showcase-card,
+  .approach-step,
+  .daily-showcase-visual,
+  .hero-art svg,
+  .service-visual svg,
+  .approach-graphic,
+  .site-footer a,
+  .nav-links a,
+  .button {
+    transition: transform .22s ease, color .22s ease, background-color .22s ease, border-color .22s ease;
+  }
+  .service-showcase-card:hover .service-visual svg,
+  .approach-step:hover .approach-graphic { transform: translateY(-3px) }
+  .button:active { transform: translateY(1px) }
+  .site-footer a:active, .nav-links a:active { color: #93c5fd }
+}

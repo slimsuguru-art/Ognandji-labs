@@ -1,10 +1,66 @@
-<section class="contact section container" id="contact">
-      <div class="section-heading">
-        <h2>Une idée ? Parlons-en.</h2>
+---
+import ProjectForm from './ProjectForm.astro';
+---
+<section class="contact-studio section" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-layout">
+    <div class="contact-intro">
+      <div class="contact-art" aria-hidden="true">
+        <svg viewBox="0 0 300 130" fill="none">
+          <path d="M5 105H80L135 50H205L255 0M5 120H90L145 65H215L280 0M5 135H100L155 80H225L300 5" />
+          <circle cx="80" cy="105" r="4" /><circle cx="205" cy="50" r="4" />
+        </svg>
       </div>
-      <div class="contact-row">
-        <a href="mailto:ognandjijuniorarafat@gmail.com">ognandjijuniorarafat@gmail.com</a>
-        <a href="https://wa.me/24174713255?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener">WhatsApp</a>
-        <a href="#projet">Demander un projet</a>
+      <p class="contact-label">05 / CONTACT</p>
+      <h2 id="contact-title">Parlons de votre projet.</h2>
+      <p class="contact-lead">Une idée, un besoin ou une question ? Présentez-nous votre projet pour entamer la conversation.</p>
+      <div class="contact-email">
+        <span>Écrire au studio</span>
+        <a href="mailto:ognandjiarafat@gmail.com">ognandjiarafat@gmail.com</a>
       </div>
-    </section>
+      <a class="contact-cta" href="#projet">Accéder au formulaire <span aria-hidden="true">↓</span></a>
+    </div>
+    <ProjectForm />
+  </div>
+</section>
+
+<style>
+  .contact-studio { background: #eaf0f8; border-top: 1px solid var(--line) }
+  .contact-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 40px); align-items: start }
+  .contact-intro { position: relative; overflow: hidden; background: var(--night); color: white; border: 1px solid #334155; border-radius: 18px; padding: clamp(24px, 3.5vw, 48px) }
+  .contact-art { height: clamp(76px, 9vw, 128px); margin: 0 0 28px; overflow: hidden; border-bottom: 1px solid #334155; background-image: linear-gradient(#263449 1px, transparent 1px), linear-gradient(90deg, #263449 1px, transparent 1px); background-size: 24px 24px }
+  .contact-art svg { display: block; width: 100%; height: 100%; stroke: #60a5fa; stroke-width: 1.5; stroke-linejoin: round; animation: draw-detail .8s ease-out both }
+  .contact-label { color: #93c5fd; font: 600 12px var(--mono); letter-spacing: .08em; margin-bottom: 16px }
+  h2 { font-size: clamp(36px, 4.5vw, 64px); line-height: 1.06 }
+  .contact-lead { margin-top: 18px; color: #cbd5e1; max-width: 460px }
+  .contact-email { display: grid; gap: 5px; border-top: 1px solid #334155; margin-top: 26px; padding-top: 20px }
+  .contact-email span { font: 600 12px var(--mono); color: #94a3b8 }
+  .contact-email a { color: #bfdbfe; font-weight: 600; overflow-wrap: anywhere }
+  .contact-cta { display: inline-flex; gap: 10px; align-items: center; margin-top: 24px; color: white; font-weight: 600; text-decoration: none }
+  .contact-cta span { color: #93c5fd; transition: transform .2s ease }
+  .contact-cta:hover span { transform: translateY(3px) }
+  .contact-intro :focus-visible { outline-color: #93c5fd }
+  @keyframes draw-detail { from { opacity: 0; transform: translateX(-8px) } to { opacity: 1; transform: none } }
+  @keyframes enter-contact { from { opacity: .65; transform: translateY(12px) } to { opacity: 1; transform: none } }
+  @media (max-width: 900px) { .contact-layout { grid-template-columns: minmax(0, 1fr) } }
+  @media (max-width: 560px) { h2 { font-size: clamp(32px, 9vw, 44px) } .contact-art { margin-bottom: 20px } }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-intro, .contact-art svg { animation: none }
+    .contact-cta span { transition: none }
+    .contact-cta:hover span { transform: none }
+  }
+</style>
+
+<style is:inline>
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .contact-studio .contact-intro {
+        animation-name: enter-contact;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+</style>

@@ -1,15 +1,15 @@
-<section class="section container" id="projet">
-  <div class="section-heading"><p class="eyebrow">CONTACT / PROJET</p><h2>Discutons de votre projet</h2><p>Décrivez votre besoin pour démarrer la conversation.</p></div>
+<section class="project-panel" id="projet" aria-labelledby="project-title">
+  <div class="project-heading"><p class="project-label">DEMANDE DE PROJET</p><h3 id="project-title">Présentez votre besoin</h3><p>Quelques informations suffisent pour démarrer la conversation.</p></div>
   <form class="project-form" id="projectForm" novalidate>
           <div class="form-row">
             <div class="form-group">
               <label for="nom">Nom complet <span class="required">*</span></label>
-              <input type="text" id="nom" name="nom" autocomplete="name" required>
+              <input type="text" id="nom" name="nom" autocomplete="name" aria-describedby="err-nom" required>
               <span class="field-error" id="err-nom" role="alert"></span>
             </div>
             <div class="form-group">
               <label for="email">Email <span class="required">*</span></label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="err-email" required>
               <span class="field-error" id="err-email" role="alert"></span>
             </div>
           </div>
@@ -21,7 +21,7 @@
             </div>
             <div class="form-group">
               <label for="telephone">Téléphone</label>
-              <input type="tel" id="telephone" name="telephone" autocomplete="tel" placeholder="+241 XX XX XX XX">
+              <input type="tel" id="telephone" name="telephone" autocomplete="tel" aria-describedby="err-telephone" placeholder="+241 XX XX XX XX">
               <span class="field-error" id="err-telephone" role="alert"></span>
             </div>
           </div>
@@ -29,7 +29,7 @@
           <div class="form-row">
             <div class="form-group">
               <label for="type_projet">Type de projet <span class="required">*</span></label>
-              <select id="type_projet" name="type_projet" required>
+              <select id="type_projet" name="type_projet" aria-describedby="err-type_projet" required>
                 <option value="" disabled selected>Sélectionnez...</option>
                 <option value="site-web">Site web</option>
                 <option value="application-web">Application web</option>
@@ -67,15 +67,71 @@
 
           <div class="form-group full">
             <label for="description">Description du besoin <span class="required">*</span></label>
-            <textarea id="description" name="description" rows="5" required minlength="20" placeholder="Décrivez votre projet, vos objectifs, vos utilisateurs..."></textarea>
+            <textarea id="description" name="description" rows="5" required minlength="20" aria-describedby="err-description" placeholder="Décrivez votre projet, vos objectifs, vos utilisateurs..."></textarea>
             <span class="field-error" id="err-description" role="alert"></span>
           </div>
 
           <div class="form-footer">
-            <p class="form-note">* Champs obligatoires. Vous pouvez aussi <a href="https://wa.me/24174713255?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" rel="noopener" class="whatsapp-link">écrire directement sur WhatsApp</a>.</p>
+            <p class="form-note">* Champs obligatoires. Vous pouvez aussi <a href="mailto:ognandjiarafat@gmail.com">écrire au studio</a>.</p>
             <button type="submit" class="button button-white">Envoyer ma demande</button>
           </div>
 
-          <p class="form-success" id="formSuccess" role="status" hidden>Merci ! Votre client email va s'ouvrir avec votre demande pré-remplie. Vous pouvez aussi me contacter directement ci-dessous.</p>
+          <p class="form-success" id="formSuccess" role="status" hidden></p>
         </form>
       </section>
+
+<style>
+  .project-panel { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 3.2vw, 42px); scroll-margin-top: 12px }
+  .project-heading { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 24px }
+  .project-label { color: var(--blue); font: 600 12px var(--mono); letter-spacing: .07em; margin-bottom: 8px }
+  .project-heading h3 { font-size: clamp(24px, 2.4vw, 34px) }
+  .project-heading > p:last-child { color: var(--muted); margin-top: 8px }
+  .project-form { max-width: none; display: grid; gap: 14px }
+  .form-row { gap: 14px }
+  .form-group { gap: 5px }
+  .form-group label { color: var(--ink); font-size: 14px; font-weight: 600 }
+  .required { color: var(--blue) }
+  .form-group input, .form-group select, .form-group textarea { min-height: 46px; border: 1px solid #cbd5e1; background: #f8fafc; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease }
+  .form-group textarea { min-height: 120px }
+  .form-group input:hover, .form-group select:hover, .form-group textarea:hover { border-color: #94a3b8 }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); background: white; box-shadow: 0 0 0 3px #2563eb20 }
+  .field-error { min-height: 0; line-height: 1.4 }
+  .field-error:not(:empty) { animation: status-enter .18s ease-out }
+  .form-group [aria-invalid=true] { background: #fff7f6 }
+  .form-footer { margin-top: 4px; padding-top: 18px; border-top: 1px solid var(--line) }
+  .form-note a { color: var(--blue) }
+  .button-white { transition: background .18s ease, transform .18s ease; min-height: 46px }
+  .button-white:hover:not(:disabled) { background: #1d4ed8; transform: translateY(-2px) }
+  .button-white:active:not(:disabled) { transform: translateY(0) }
+  .button-white:disabled { cursor: wait; opacity: .8 }
+  .button-white:disabled::after { content: ''; width: 14px; height: 14px; border: 2px solid #ffffff70; border-top-color: white; border-radius: 50%; animation: spin .75s linear infinite }
+  .form-success { margin-top: 0; background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; animation: status-enter .2s ease-out }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  @keyframes status-enter { from { opacity: .5; transform: translateY(4px) } to { opacity: 1; transform: none } }
+  @keyframes panel-enter { from { opacity: .7; transform: translateY(12px) } to { opacity: 1; transform: none } }
+  @media (max-width: 560px) {
+    .form-row { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 0 }
+    .form-footer { flex-direction: column; align-items: stretch }
+    .form-footer .button { width: 100% }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-panel, .field-error:not(:empty), .form-success, .button-white:disabled::after { animation: none }
+    .form-group input, .form-group select, .form-group textarea, .button-white { transition: none }
+    .button-white:hover:not(:disabled) { transform: none }
+  }
+</style>
+
+<style is:inline>
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .contact-studio .project-panel {
+        animation-name: panel-enter;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+    }
+  }
+</style>
