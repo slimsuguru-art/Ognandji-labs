@@ -20,7 +20,7 @@ const features = [
         <p class="product-tagline">Votre quotidien, mieux organisé.</p>
         <p class="hero-copy">Daily vous aide à organiser vos tâches, suivre vos objectifs et consulter votre activité au fil du temps.</p>
         <div class="actions">
-          {androidUrl && <a class="button primary" href={androidUrl}>Télécharger pour Android ↗</a>}
+          {androidUrl && <a class="button primary" href={androidUrl}>Télécharger pour Android <span class="icon-arrow icon-diagonal" aria-hidden="true">↗</span></a>}
           <a class="button secondary" href={page('privacy')}>Politique de confidentialité</a>
         </div>
       </div>
@@ -45,6 +45,6 @@ const features = [
   <section class="section container">
     <div class="section-heading"><p class="eyebrow">03 / PHILOSOPHIE</p><h2>Simple. Efficace. Inspirant.</h2></div>
     <p class="text-width">Daily rassemble les outils de suivi du quotidien dans une interface pensée pour rester simple à utiliser.</p>
-    <a class="text-link" href={page('privacy')}>Lire la politique de confidentialité →</a>
+    <a class="text-link" href={page('privacy')}>Lire la politique de confidentialité <span class="icon-arrow icon-forward" aria-hidden="true">→</span></a>
   </section>
 </MainLayout>

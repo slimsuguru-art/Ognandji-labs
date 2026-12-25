@@ -32,8 +32,8 @@ after(async () => {
   await server?.stop();
 });
 
-async function open({ width = 1440, height = 900, reducedMotion = 'no-preference', noObserver = false } = {}) {
-  const page = await browser.newPage({ viewport: { width, height }, reducedMotion, serviceWorkers: 'block' });
+async function open({ width = 1440, height = 900, reducedMotion = 'no-preference', noObserver = false, touch = false } = {}) {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion, serviceWorkers: 'block', hasTouch: touch, isMobile: touch });
   // These tests need only local assets. No external form submission is performed.
   await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
   if (noObserver) await page.addInitScript(() => {
@@ -135,4 +135,75 @@ test('home, Daily and privacy have no horizontal overflow at all target sizes', 
       }
     } finally { await page.close(); }
   }
+});
+
+test('individual service and approach icons respond to hover', async () => {
+  const page = await open();
+  try {
+    const cases = [
+      ['.service-showcase-card:nth-child(1)', '.icon-window-panel', 'm42', -1],
+      ['.service-showcase-card:nth-child(2)', '.icon-layer-top', 'm42', -1],
+      ['.service-showcase-card:nth-child(3)', '.icon-mobile-home', 'm11', 1.2],
+      ['.approach-step:nth-child(1)', '.icon-target-core', 'm11', 1.2],
+      ['.approach-step:nth-child(2)', '.icon-layer-top', 'm42', -1],
+      ['.approach-step:nth-child(3)', '.icon-code-slash', 'm41', 1]
+    ];
+    for (const [parent, icon, property, threshold] of cases) {
+      await page.locator(parent).hover();
+      const value = await page.locator(parent).locator(icon).evaluate(async (el, property) => {
+        await new Promise(resolve => setTimeout(resolve, 300));
+        const transform = getComputedStyle(el).transform;
+        return new DOMMatrix(transform === 'none' ? undefined : transform)[property];
+      }, property);
+      assert.ok(threshold < 0 ? value < threshold : value > threshold, `${parent} ${icon}: ${value}`);
+    }
+  } finally { await page.close(); }
+});
+
+test('arrow focus, FAQ disclosure and mobile menu states', async () => {
+  const page = await open();
+  try {
+    await page.keyboard.press('Tab');
+    const link = page.locator('.hero .button').first();
+    await link.focus();
+    await page.waitForTimeout(300);
+    const x = await link.locator('.icon-arrow').evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m41);
+    assert.ok(x > 1);
+    await link.click();
+    assert.equal(new URL(page.url()).hash, '#services');
+    const summary = page.locator('.faq-item summary').first();
+    const closed = await summary.evaluate(el => getComputedStyle(el, '::after').transform);
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('.faq-item').first().getAttribute('open'), '');
+    await page.waitForTimeout(300);
+    assert.notEqual(await summary.evaluate(el => getComputedStyle(el, '::after').transform), closed);
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('.faq-item').first().getAttribute('open'), null);
+  } finally { await page.close(); }
+
+  const mobile = await open({ width: 390, height: 844, touch: true });
+  try {
+    const toggle = mobile.locator('.menu-toggle');
+    await toggle.tap();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    await mobile.waitForTimeout(300);
+    assert.notEqual(await toggle.locator('span').first().evaluate(el => getComputedStyle(el).transform), 'none');
+    await mobile.locator('.nav-links').getByRole('link', { name: 'Contact' }).tap();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(new URL(mobile.url()).hash, '#contact');
+  } finally { await mobile.close(); }
+});
+
+test('reduced motion keeps icon states without animated transitions', async () => {
+  const page = await open({ reducedMotion: 'reduce' });
+  try {
+    const icon = page.locator('.icon-code-slash');
+    assert.equal(await icon.evaluate(el => getComputedStyle(el).animationName), 'none');
+    assert.equal(await icon.evaluate(el => getComputedStyle(el).transitionDuration), '0s');
+    const summary = page.locator('.faq-item summary').first();
+    await summary.click();
+    assert.equal(await page.locator('.faq-item').first().getAttribute('open'), '');
+    assert.equal(await summary.evaluate(el => getComputedStyle(el, '::after').transitionDuration), '0s');
+  } finally { await page.close(); }
 });
