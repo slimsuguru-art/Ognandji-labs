@@ -37,3 +37,7 @@ Placer les captures réelles dans `public/images/daily/` et renseigner leurs nom
 Le formulaire conserve la soumission vers la table Supabase `demandes_projet` et le secours par email. Aucun changement du schéma n’est requis par cette migration.
 
 La page historique `privacy.html` redirige vers `privacy/` pour conserver les liens déjà partagés.
+
+## GitHub Pages
+
+Dans les paramètres du dépôt, ouvrir **Settings → Pages → Build and deployment** et choisir **GitHub Actions** comme source. Le workflow `.github/workflows/deploy.yml` construit Astro à chaque mise à jour de `main`, puis publie `dist/`. Le préfixe du site est fourni par GitHub Pages pendant la construction.
