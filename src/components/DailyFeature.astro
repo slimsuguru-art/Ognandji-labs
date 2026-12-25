@@ -1,7 +1,5 @@
 ---
 import { page } from '../site';
-import { base } from '../site';
-import { screenshots } from '../data/daily';
 import DailyAnticipations from './DailyAnticipations.astro';
 ---
 <section class="section container" id="produits">
@@ -19,11 +17,6 @@ import DailyAnticipations from './DailyAnticipations.astro';
     </div>
     <div class="daily-showcase-visual">
       <DailyAnticipations />
-      {screenshots.length > 0 && (
-        <figure class="daily-showcase-image">
-          <img src={`${base}/images/daily/${screenshots[0].file}`} alt={screenshots[0].alt} loading="lazy" decoding="async" />
-        </figure>
-      )}
     </div>
   </article>
 </section>

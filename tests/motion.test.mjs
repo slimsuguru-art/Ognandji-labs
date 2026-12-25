@@ -264,3 +264,26 @@ test('decorative motion respects reduced motion and global pause', async () => {
     assert.equal(await layer.evaluate(el => getComputedStyle(el).animationPlayState), 'running');
   } finally { await page.close(); }
 });
+
+test('Daily gallery exposes every supplied view and supports keyboard disclosure', async () => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844, touch: true }]) {
+    const page = await open(viewport);
+    try {
+      await page.goto(base + '/daily/', { waitUntil: 'domcontentloaded' });
+      const groups = page.locator('.gallery-group');
+      assert.equal(await groups.count(), 7);
+      assert.equal(await page.locator('.daily-gallery img').count(), 21);
+      assert.equal(await page.locator('.anticipation-gallery img').count(), 3);
+      const second = groups.nth(1);
+      await second.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await second.getAttribute('open'), '');
+      const images = await page.locator('.daily-gallery img, .anticipation-gallery img').evaluateAll(els =>
+        els.map(el => ({ src: el.src, alt: el.alt })));
+      assert.ok(images.every(image => image.alt.length > 0));
+      const responses = await Promise.all(images.map(image => page.request.get(image.src)));
+      assert.ok(responses.every(response => response.ok() && response.headers()['content-type']?.includes('image/')));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    } finally { await page.close(); }
+  }
+});

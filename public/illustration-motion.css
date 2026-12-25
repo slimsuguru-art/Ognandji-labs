@@ -58,34 +58,34 @@
   }
   @keyframes illustration-drift {
     0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 1 }
-    50% { transform: translate(0, -2px) rotate(0.6deg); opacity: .9 }
+    50% { transform: translate(0, -8px) rotate(2deg); opacity: .8 }
   }
   @keyframes illustration-lift {
     0%, 100% { transform: translateY(0) }
-    50% { transform: translateY(-1.5px) }
+    50% { transform: translateY(-5px) }
   }
   @keyframes illustration-turn {
-    0%, 100% { transform: rotate(-1.5deg) }
-    50% { transform: rotate(1.5deg) }
+    0%, 100% { transform: rotate(-5deg) }
+    50% { transform: rotate(5deg) }
   }
   @keyframes illustration-breathe {
     0%, 100% { transform: scale(1); opacity: 1 }
-    50% { transform: scale(1.025); opacity: .88 }
+    50% { transform: scale(1.08); opacity: .78 }
   }
   @keyframes illustration-fade {
     0%, 100% { opacity: 1 }
-    50% { opacity: .75 }
+    50% { opacity: .5 }
   }
   @keyframes illustration-node {
     0%, 100% { transform: scale(1); opacity: 1 }
-    50% { transform: scale(1.12); opacity: .72 }
+    50% { transform: scale(1.4); opacity: .55 }
   }
   @keyframes illustration-grid {
     0%, 100% { transform: translate(0, 0) }
-    50% { transform: translate(3px, 2px) }
+    50% { transform: translate(8px, 5px) }
   }
   @keyframes illustration-rule {
     0%, 100% { transform: scaleX(1); opacity: 1 }
-    50% { transform: scaleX(.99); opacity: .8 }
+    50% { transform: scaleX(.96); opacity: .55 }
   }
 }
