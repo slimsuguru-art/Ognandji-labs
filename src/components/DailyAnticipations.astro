@@ -41,9 +41,9 @@ const { variant = 'showcase' } = Astro.props;
     :global(.motion-ready) .anticipation-showcase .anticipation-frame:nth-child(3) { animation-delay: -5s }
   }
   @keyframes anticipation-cycle {
-    0%, 28% { opacity: 1; transform: scale(1) }
-    33.333%, 95% { opacity: 0; transform: scale(.98) }
-    100% { opacity: 1; transform: scale(1) }
+    0%, 28% { opacity: 1 }
+    33.333%, 95% { opacity: 0 }
+    100% { opacity: 1 }
   }
   @media (max-width: 560px) {
     .anticipation-gallery .anticipation-stage { grid-template-columns: minmax(0, 1fr); gap: 24px }

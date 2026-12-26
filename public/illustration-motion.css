@@ -1,106 +1,159 @@
-/* Independent decorative layers. Pausing and visibility are controlled by motion.css. */
+/* Illustration choreography. Each animated layer has a separate transform space. */
 @media (prefers-reduced-motion: no-preference) {
   .motion-ready :is(.hero-layer, .hero-points, .service-web-lines, .service-web-panel,
     .service-layer-upper, .service-layer-middle, .service-layer-bottom, .service-mobile-content,
     .approach-rings, .approach-crosshair, .approach-layer-upper, .approach-layer-lower,
-    .approach-code-brackets, .about-layer, .about-rail, .contact-trace) {
+    .approach-code-brackets, .about-layer, .contact-trace) {
     transform-box: view-box;
     transform-origin: center;
   }
-  .motion-ready .hero-layer { animation: hero-layer-motion var(--duration, 13s) ease-in-out var(--delay, 0s) infinite }
-  .motion-ready .hero-points { animation: orbit-points 12s ease-in-out -5s infinite }
-  .motion-ready .service-web-lines, .motion-ready .service-mobile-content {
-    animation: content-shift 8s ease-in-out -3s infinite;
+  .motion-ready .hero-layer {
+    animation: hero-orbit var(--duration, 18s) linear var(--delay, 0s) infinite;
   }
-  .motion-ready .service-web-panel { animation: panel-shift 11s ease-in-out -6s infinite }
+  .motion-ready .hero-plane {
+    transform-box: fill-box; transform-origin: center;
+    animation: plane-depth 11s ease-in-out calc(var(--delay, 0s) - 3s) infinite;
+  }
+  .motion-ready .hero-points {
+    transform-origin: 220px 181px;
+    animation: point-orbit 26s linear -8s infinite;
+  }
+  .motion-ready .service-web-lines { animation: web-scan 8s ease-in-out -2s infinite }
+  .motion-ready .service-web-panel { animation: panel-depth 11s ease-in-out -6s infinite }
   .motion-ready .service-layer-upper, .motion-ready .approach-layer-upper {
-    animation: upper-layer 10s ease-in-out -4s infinite;
+    animation: upper-tilt 12s ease-in-out -4s infinite;
   }
   .motion-ready .service-layer-middle, .motion-ready .approach-layer-lower {
-    animation: lower-layer 12s ease-in-out -8s infinite;
+    animation: lower-shift 14s ease-in-out -9s infinite;
   }
-  .motion-ready .service-layer-bottom { animation: lower-layer 15s ease-in-out -11s infinite }
-  .motion-ready .approach-rings { animation: rings-pulse 10s ease-in-out -3s infinite }
-  .motion-ready .approach-crosshair { animation: crosshair-turn 12s ease-in-out -7s infinite }
-  .motion-ready .approach-code-brackets { animation: brackets-pulse 9s ease-in-out -5s infinite }
-  .motion-ready .about-layer { animation: about-layer-motion var(--duration, 14s) ease-in-out var(--delay, 0s) infinite }
-  .motion-ready .about-rail { animation: rail-pulse 10s ease-in-out -4s infinite }
-  .motion-ready .contact-trace { animation: trace-motion 10s ease-in-out -2s infinite }
-  .motion-ready .trace-two { animation-duration: 13s; animation-delay: -7s }
-  .motion-ready .trace-three { animation-duration: 16s; animation-delay: -11s }
+  .motion-ready .service-layer-bottom { animation: base-shift 17s ease-in-out -12s infinite }
+  .motion-ready .service-mobile-content { animation: mobile-scroll 9s ease-in-out -3s infinite }
+  .motion-ready .approach-rings { animation: rings-pulse 13s ease-in-out -5s infinite }
+  .motion-ready .approach-crosshair { transform-origin: 39px 33px; animation: crosshair-turn 16s ease-in-out -7s infinite }
+  .motion-ready .approach-code-brackets { animation: brackets-breathe 10s ease-in-out -5s infinite }
+  .motion-ready .about-layer { animation: about-orbit var(--duration, 18s) linear var(--delay, 0s) infinite }
+  .motion-ready .about-layer:nth-child(even) { animation-direction: reverse }
+  .motion-ready .about-plane {
+    transform-box: fill-box; transform-origin: center;
+    animation: plane-depth 13s ease-in-out calc(var(--delay, 0s) - 4s) infinite;
+  }
+  .motion-ready .about-rail { animation: rail-pulse 11s ease-in-out -4s infinite }
+  .motion-ready .contact-trace { animation: trace-drift 12s ease-in-out -2s infinite }
+  .motion-ready .trace-two { animation-duration: 15s; animation-delay: -7s }
+  .motion-ready .trace-three { animation-duration: 19s; animation-delay: -12s }
+  .motion-ready .trace-glint, .motion-ready .approach-line-glint {
+    stroke: #93c5fd;
+    stroke-width: 2.2;
+    opacity: .85;
+    stroke-dasharray: 22 340;
+    animation: trace-sweep 7s linear -2s infinite;
+  }
+  .motion-ready .trace-two .trace-glint { animation-duration: 10s; animation-delay: -6s }
+  .motion-ready .trace-three .trace-glint { animation-duration: 13s; animation-delay: -9s }
+  .motion-ready .approach-line-glint { animation-duration: 9s; animation-delay: -4s }
   .motion-ready .contact-node {
-    transform-box: fill-box;
-    transform-origin: center;
+    transform-box: fill-box; transform-origin: center;
     animation: node-pulse 7s ease-in-out -2s infinite;
   }
   .motion-ready .node-two { animation-duration: 10s; animation-delay: -6s }
-  .motion-ready .anticipation-showcase::before { animation: grid-drift 14s ease-in-out -4s infinite }
-  .motion-ready .footer-bottom::before {
-    transform-origin: left center;
-    animation: rule-pulse 14s ease-in-out -6s infinite;
+  .motion-ready .anticipation-showcase::before { animation: grid-orbit 18s ease-in-out -5s infinite }
+  .motion-ready .footer-bottom::before { animation: rule-pulse 15s ease-in-out -6s infinite; transform-origin: left center }
+  .footer-bottom { overflow: clip; overflow-clip-margin: 8px }
+  .footer-bottom::after {
+    content: ""; position: absolute; top: 0; left: 0; width: 18%; height: 1px;
+    pointer-events: none; background: linear-gradient(90deg, transparent, #60a5fa, transparent);
+    opacity: 0;
   }
+  .motion-ready .footer-bottom::after { animation: footer-sweep 12s linear -4s infinite }
   .motion-paused :is(.anticipation-showcase, .footer-bottom)::before,
   .motion-suspended :is(.anticipation-showcase, .footer-bottom)::before,
-  [data-motion-scope]:not([data-motion-visible])::before { animation-play-state: paused !important }
+  .motion-paused .footer-bottom::after, .motion-suspended .footer-bottom::after,
+  [data-motion-scope]:not([data-motion-visible])::before,
+  [data-motion-scope]:not([data-motion-visible])::after { animation-play-state: paused !important }
 
-  @keyframes hero-layer-motion {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 1 }
-    50% { transform: translate(0, -15px) rotate(3deg); opacity: .76 }
+  @keyframes hero-orbit {
+    0%, 100% { transform: translate(0, 0) rotate(-3deg) }
+    12.5% { transform: translate(calc(var(--orbit-x) * .707), calc(var(--orbit-y) * -.293)) rotate(-1deg) }
+    25% { transform: translate(var(--orbit-x), calc(var(--orbit-y) * -1)) rotate(2deg) }
+    37.5% { transform: translate(calc(var(--orbit-x) * .707), calc(var(--orbit-y) * -1.707)) rotate(4deg) }
+    50% { transform: translate(0, calc(var(--orbit-y) * -2)) rotate(3deg) }
+    62.5% { transform: translate(calc(var(--orbit-x) * -.707), calc(var(--orbit-y) * -1.707)) rotate(1deg) }
+    75% { transform: translate(calc(var(--orbit-x) * -1), calc(var(--orbit-y) * -1)) rotate(-2deg) }
+    87.5% { transform: translate(calc(var(--orbit-x) * -.707), calc(var(--orbit-y) * -.293)) rotate(-4deg) }
   }
-  @keyframes orbit-points {
-    0%, 100% { transform: rotate(-7deg) }
-    50% { transform: rotate(7deg) }
+  @keyframes point-orbit { to { transform: rotate(360deg) } }
+  @keyframes plane-depth {
+    0%, 100% { transform: scale(1); opacity: 1 }
+    50% { transform: scale(1.035); opacity: .76 }
   }
-  @keyframes content-shift {
-    0%, 100% { transform: translateY(0) }
-    50% { transform: translateY(-8px) }
+  @keyframes web-scan {
+    0%, 100% { transform: translateX(0); opacity: 1 }
+    50% { transform: translateX(4px); opacity: .65 }
   }
-  @keyframes panel-shift {
+  @keyframes panel-depth {
     0%, 100% { transform: translate(0, 0) }
-    50% { transform: translate(3px, -5px) }
+    50% { transform: translate(3px, -6px) }
   }
-  @keyframes upper-layer {
+  @keyframes upper-tilt {
+    0%, 100% { transform: translateY(0) rotate(-2deg) }
+    50% { transform: translateY(-5px) rotate(3deg) }
+  }
+  @keyframes lower-shift {
+    0%, 100% { transform: translate(0, 0); opacity: 1 }
+    50% { transform: translate(3px, 4px); opacity: .72 }
+  }
+  @keyframes base-shift {
     0%, 100% { transform: translateY(0) }
-    50% { transform: translateY(-5px) }
+    50% { transform: translateY(5px) }
   }
-  @keyframes lower-layer {
+  @keyframes mobile-scroll {
     0%, 100% { transform: translateY(0); opacity: 1 }
-    50% { transform: translateY(5px); opacity: .72 }
+    50% { transform: translateY(-5px); opacity: .7 }
   }
   @keyframes rings-pulse {
     0%, 100% { transform: scale(1); opacity: 1 }
-    50% { transform: scale(1.16); opacity: .72 }
+    50% { transform: scale(1.18); opacity: .7 }
   }
   @keyframes crosshair-turn {
-    0%, 100% { transform: rotate(-10deg) }
-    50% { transform: rotate(10deg) }
+    0%, 100% { transform: rotate(-14deg) }
+    50% { transform: rotate(14deg) }
   }
-  @keyframes brackets-pulse {
+  @keyframes brackets-breathe {
     0%, 100% { transform: scale(1); opacity: 1 }
-    50% { transform: scale(1.12); opacity: .7 }
+    50% { transform: scale(1.13); opacity: .7 }
   }
-  @keyframes about-layer-motion {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 1 }
-    50% { transform: translate(5px, -8px) rotate(2deg); opacity: .8 }
+  @keyframes about-orbit {
+    0%, 100% { transform: translate(0, 0) rotate(-2deg) }
+    25% { transform: translate(6px, -5px) rotate(2deg) }
+    50% { transform: translate(0, -10px) rotate(3deg) }
+    75% { transform: translate(-6px, -5px) rotate(-1deg) }
   }
   @keyframes rail-pulse {
     0%, 100% { opacity: 1 }
-    50% { opacity: .45 }
+    50% { opacity: .4 }
   }
-  @keyframes trace-motion {
+  @keyframes trace-drift {
     0%, 100% { transform: translate(0, 0) }
-    50% { transform: translate(6px, -5px) }
+    50% { transform: translate(5px, -4px) }
   }
+  @keyframes trace-sweep { to { stroke-dashoffset: -362 } }
   @keyframes node-pulse {
     0%, 100% { transform: scale(1); opacity: 1 }
     50% { transform: scale(1.6); opacity: .55 }
   }
-  @keyframes grid-drift {
+  @keyframes grid-orbit {
     0%, 100% { transform: translate(0, 0) }
-    50% { transform: translate(12px, 8px) }
+    25% { transform: translate(8px, -5px) }
+    50% { transform: translate(13px, 3px) }
+    75% { transform: translate(5px, 8px) }
   }
   @keyframes rule-pulse {
     0%, 100% { transform: scaleX(1); opacity: 1 }
-    50% { transform: scaleX(.94); opacity: .5 }
+    50% { transform: scaleX(.96); opacity: .55 }
+  }
+  @keyframes footer-sweep {
+    0% { transform: translateX(-100%); opacity: 0 }
+    12%, 88% { opacity: .8 }
+    100% { transform: translateX(560%); opacity: 0 }
   }
 }

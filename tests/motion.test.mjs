@@ -232,7 +232,7 @@ test('decorative layers have independent seamless cycles on desktop and mobile',
           return { duration, start, middle, end, iterations: animation.effect.getTiming().iterations === Infinity };
         });
         assert.ok(result, selector + ' must animate');
-        assert.ok(result.duration >= 4000 && result.duration <= 20000, selector);
+        assert.ok(result.duration >= 4000 && result.duration <= 30000, selector);
         assert.ok(result.iterations, selector);
         assert.deepEqual(result.start, result.end, selector + ' loop boundary');
         assert.notDeepEqual(result.start, result.middle, selector + ' movement');
@@ -393,4 +393,77 @@ test('key text remains readable on the updated surfaces', async () => {
       }
     }
   } finally { await page.close(); }
+});
+
+test('advanced choreography combines orbital, depth and trace motion', async () => {
+  const page = await open();
+  try {
+    const hero = await page.locator('.hero-layer').first().evaluate(el => {
+      const orbit = el.getAnimations()[0], plane = el.querySelector('.hero-plane'), depth = plane.getAnimations()[0];
+      orbit.pause(); depth.pause();
+      const sample = phase => {
+        for (const animation of [orbit, depth]) {
+          const { duration, delay } = animation.effect.getTiming();
+          animation.currentTime = delay + duration * (1 + phase);
+        }
+        const matrix = new DOMMatrix(getComputedStyle(el).transform);
+        return [matrix.m41, matrix.m42, new DOMMatrix(getComputedStyle(plane).transform).m11];
+      };
+      return [0, .25, .5, .75, 1].map(sample);
+    });
+    assert.ok(hero[1][0] > 5 && hero[3][0] < -5);
+    assert.ok(hero[2][1] < -14 && hero[2][2] > 1.02);
+    assert.deepEqual(hero[0], hero[4]);
+    const traces = await page.locator('.trace-glint, .approach-line-glint').evaluateAll(els =>
+      els.map(el => getComputedStyle(el).animationName));
+    assert.ok(traces.length >= 4 && traces.every(name => name === 'trace-sweep'));
+    assert.equal(await page.locator('.anticipation-showcase .anticipation-frame').first()
+      .evaluate(el => getComputedStyle(el).transform), 'none');
+  } finally { await page.close(); }
+});
+
+test('decorative animation frame timing on desktop and mobile emulation', async () => {
+  for (const [width, height] of [[1440, 900], [390, 844], [360, 800]]) {
+    const page = await open({ width, height, touch: width < 500 });
+    try {
+      const timing = await page.evaluate(() => new Promise(resolve => {
+        const intervals = [];
+        let previous;
+        const tick = time => {
+          if (previous !== undefined) intervals.push(time - previous);
+          previous = time;
+          if (intervals.length < 45) requestAnimationFrame(tick);
+          else {
+            intervals.sort((a,b) => a-b);
+            resolve({ median: intervals[22], p95: intervals[42], max: intervals[44] });
+          }
+        };
+        requestAnimationFrame(tick);
+      }));
+      console.log(width + 'px frame intervals (ms): ' + JSON.stringify(timing));
+      assert.ok(timing.median > 0 && Number.isFinite(timing.p95));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    } finally { await page.close(); }
+  }
+});
+
+test('decorative sweeps stay within the viewport at late phases', async () => {
+  for (const [width, height] of [[1440, 900], [390, 844], [360, 800]]) {
+    const page = await open({ width, height, touch: width < 500 });
+    try {
+      await page.locator('.footer-bottom').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+      await page.waitForFunction(() => document.querySelector('.footer-bottom').hasAttribute('data-motion-visible'));
+      const result = await page.evaluate(() => {
+        const sweep = document.getAnimations().find(animation => animation.animationName === 'footer-sweep');
+        if (!sweep) return null;
+        sweep.pause();
+        const { duration, delay } = sweep.effect.getTiming();
+        return [.1, .5, .9, .99].map(phase => {
+          sweep.currentTime = delay + duration * (1 + phase);
+          return document.documentElement.scrollWidth > innerWidth;
+        });
+      });
+      assert.deepEqual(result, [false, false, false, false]);
+    } finally { await page.close(); }
+  }
 });
