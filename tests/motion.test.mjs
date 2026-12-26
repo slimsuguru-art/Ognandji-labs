@@ -105,7 +105,7 @@ test('approach layer motion and hover translation coexist', async () => {
     const icon = step.locator('.approach-graphic');
     await step.hover();
     await page.waitForTimeout(300);
-    assert.equal(await step.locator('.approach-crosshair').evaluate(el => getComputedStyle(el).animationName), 'illustration-turn');
+    assert.equal(await step.locator('.approach-crosshair').evaluate(el => getComputedStyle(el).animationName), 'crosshair-turn');
     assert.equal(await icon.evaluate(el => getComputedStyle(el).opacity), '1');
     const y = await wrapper.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m42);
     assert.ok(y < -2, 'the wrapper translates independently of the SVG layers');
@@ -286,4 +286,111 @@ test('Daily gallery exposes every supplied view and supports keyboard disclosure
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     } finally { await page.close(); }
   }
+});
+
+test('all 24 Daily views decode in their categories at every target size', async () => {
+  for (const [width, height] of sizes) {
+    const page = await open({ width, height, touch: width <= 390 });
+    try {
+      await page.goto(base + '/daily/', { waitUntil: 'domcontentloaded' });
+      const result = await page.evaluate(async () => {
+        const groups = [...document.querySelectorAll('.gallery-group')];
+        groups.forEach(group => { group.open = true; });
+        const images = [...document.querySelectorAll('.daily-gallery img, .anticipation-gallery img')];
+        images.forEach(image => { image.loading = 'eager'; });
+        await Promise.all(images.map(image => image.decode()));
+        return {
+          dimensions: images.map(image => [image.naturalWidth, image.naturalHeight]),
+          groups: groups.map(group => group.querySelectorAll('img').length),
+          overflow: document.documentElement.scrollWidth > innerWidth
+        };
+      });
+      assert.equal(result.dimensions.length, 24);
+      assert.ok(result.dimensions.every(([w, h]) => w === 780 && h === 1688));
+      assert.deepEqual(result.groups, Array(7).fill(3));
+      assert.equal(result.overflow, false, width + ' gallery overflow');
+    } finally { await page.close(); }
+  }
+});
+
+test('project choices validate and preserve submitted fields without a real send', async () => {
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    const page = await open({ width, height, touch: width === 390 });
+    try {
+      await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm', route => route.fulfill({
+        contentType: 'application/javascript',
+        headers: { 'access-control-allow-origin': '*' },
+        body: 'export function createClient(){ return { from(){ return { insert(rows){ window.__testRows = rows; return Promise.resolve({error:null}); } }; } }; }'
+      }));
+      await page.locator('#projectForm button[type=submit]').click();
+      assert.equal(await page.locator('#nom').getAttribute('aria-invalid'), 'true');
+      await page.locator('#nom').fill('Camille Test');
+      await page.locator('#email').fill('camille@example.com');
+      await page.locator('#projectForm button[type=submit]').click();
+      assert.equal(await page.locator('#type_projet').getAttribute('aria-invalid'), 'true');
+      await page.locator('[name=type_projet][value=application-web]').check();
+      await page.locator('#description').fill('Une application pour organiser les demandes de mon entreprise.');
+      await page.locator('#projectForm button[type=submit]').click();
+      await page.waitForFunction(() => Array.isArray(window.__testRows));
+      const row = await page.evaluate(() => window.__testRows[0]);
+      assert.equal(row.type_projet, 'application-web');
+      assert.equal(row.nom, 'Camille Test');
+      assert.equal(row.email, 'camille@example.com');
+      assert.match(await page.locator('#formSuccess').innerText(), /bien été envoyée/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    } finally { await page.close(); }
+  }
+});
+
+test('illustration motion has visible amplitude and seamless endpoints', async () => {
+  const page = await open();
+  try {
+    const delta = await page.locator('.hero-layer').first().evaluate(el => {
+      const animation = el.getAnimations()[0];
+      animation.pause();
+      const { duration, delay } = animation.effect.getTiming();
+      const sample = t => {
+        animation.currentTime = delay + duration + t;
+        return new DOMMatrix(getComputedStyle(el).transform).m42;
+      };
+      return [sample(0), sample(duration / 2), sample(duration)];
+    });
+    assert.equal(delta[0], delta[2]);
+    assert.ok(Math.abs(delta[1] - delta[0]) >= 14);
+  } finally { await page.close(); }
+});
+
+test('key text remains readable on the updated surfaces', async () => {
+  const page = await open({ reducedMotion: 'reduce' });
+  try {
+    for (const [path, selectors] of [
+      ['/', ['.services-surface .section-heading > p:not(.eyebrow)', '.about-content > p',
+        '.contact-lead', '.project-heading > p:last-child']],
+      ['/daily/', ['.gallery-intro', '.gallery-group summary']],
+      ['/privacy/', ['.privacy-lead']]
+    ]) {
+      await page.goto(base + path, { waitUntil: 'domcontentloaded' });
+      for (const selector of selectors) {
+        const ratio = await page.locator(selector).first().evaluate(el => {
+          const rgb = value => (value.match(/[\d.]+/g) || []).map(Number);
+          const luminance = color => {
+            const [r,g,b] = color.slice(0,3).map(n => {
+              const v = n / 255;
+              return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+            });
+            return .2126*r + .7152*g + .0722*b;
+          };
+          let parent = el, background = [255,255,255];
+          while (parent) {
+            const color = rgb(getComputedStyle(parent).backgroundColor);
+            if (color.length === 3 || color[3] === 1) { background = color; break; }
+            parent = parent.parentElement;
+          }
+          const a = luminance(rgb(getComputedStyle(el).color)), b = luminance(background);
+          return (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
+        });
+        assert.ok(ratio >= 4.5, path + ' ' + selector + ': ' + ratio.toFixed(2));
+      }
+    }
+  } finally { await page.close(); }
 });

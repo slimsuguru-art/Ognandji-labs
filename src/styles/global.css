@@ -1,7 +1,7 @@
 :root {
   --blue: #2563eb;
   --night: #101827;
-  --paper: #f5f7fa;
+  --paper: #f0f3f8;
   --ink: #111827;
   --muted: #64748b;
   --line: #dbe2eb;
@@ -59,7 +59,7 @@ h3 { font-size: 24px }
 .card { display: flex; flex-direction: column; gap: 14px }
 .card p, .step p, .about-copy p { color: var(--muted) }
 .card-number { color: var(--blue); font-size: 13px }
-.band { background: #eaf0f8; border-block: 1px solid var(--line) }
+.band { background: #e2eaf4; border-block: 1px solid var(--line) }
 .step h3 { margin: 15px 0 9px }
 .services-showcase { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
 .service-showcase-card { display: flex; flex-direction: column; min-width: 0; background: white; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: border-color .2s ease, transform .2s ease }
@@ -205,3 +205,13 @@ h3 { font-size: 24px }
   .nav-links, .service-showcase-card { transition: none }
   .service-showcase-card:hover { transform: none }
 }
+
+/* Shared surfaces on product and legal pages. */
+.legal-page { background: #f0f1ee }
+.privacy-hero { background: #e3eaf3 }
+
+/* Stronger text tones on tinted surfaces. */
+.services-surface, .daily-surface, .faq-surface, .about-studio, .contact-studio,
+.band, .legal-page, .product-hero { --muted: #475569 }
+.services-surface .eyebrow, .services-surface .solutions-label,
+.daily-surface .eyebrow, .about-studio .about-label, .band .eyebrow { color: #1d4ed8 }

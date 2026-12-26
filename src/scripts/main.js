@@ -40,27 +40,32 @@ if (projectForm) {
   const setFieldError = (name, message) => {
     const { el } = fields[name];
     const errorEl = document.getElementById(`err-${name}`);
+    const controls = name === 'type_projet' ? projectForm.querySelectorAll('[name="type_projet"]') : [el];
     if (message) {
-      el.setAttribute('aria-invalid', 'true');
+      controls.forEach(control => control.setAttribute('aria-invalid', 'true'));
       if (errorEl) errorEl.textContent = message;
     } else {
-      el.removeAttribute('aria-invalid');
+      controls.forEach(control => control.removeAttribute('aria-invalid'));
       if (errorEl) errorEl.textContent = '';
     }
   };
 
   const validateField = (name) => {
     const { el, validate } = fields[name];
-    const result = validate(el.value);
+    const value = name === 'type_projet' ? projectForm.elements.namedItem(name).value : el.value;
+    const result = validate(value);
     setFieldError(name, result === true ? '' : result);
     return result === true;
   };
 
   Object.keys(fields).forEach(name => {
     const { el } = fields[name];
-    el.addEventListener('blur', () => validateField(name));
-    el.addEventListener('input', () => {
-      if (el.getAttribute('aria-invalid') === 'true') validateField(name);
+    const controls = name === 'type_projet' ? projectForm.querySelectorAll('[name="type_projet"]') : [el];
+    controls.forEach(control => {
+      control.addEventListener('blur', () => validateField(name));
+      control.addEventListener('input', () => {
+        if (control.getAttribute('aria-invalid') === 'true') validateField(name);
+      });
     });
   });
 
