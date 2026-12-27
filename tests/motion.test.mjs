@@ -319,7 +319,12 @@ test('each illustration reconstructs and returns smoothly', async () => {
           const style = getComputedStyle(el);
           return [style.transform, Number(style.opacity)];
         };
-        return { duration, iterations, phases: [0, .25, .55, .8, 1].map(sample) };
+        const phases = [0, .25, .55, .8, 1].map(sample);
+        const boundary = [-.001, 0, .001].map(phase => {
+          const [transform, opacity] = sample(1 + phase);
+          return [...new DOMMatrix(transform).toFloat64Array(), opacity];
+        });
+        return { duration, iterations, phases, boundary };
       });
       assert.ok(result, selector);
       assert.ok(result.duration >= 8000 && result.duration <= 15000);
@@ -327,6 +332,10 @@ test('each illustration reconstructs and returns smoothly', async () => {
       const [start, assembling, complete, separating, end] = result.phases;
       assert.deepEqual(start, end, selector + ' seamless boundary');
       assert.ok(assembling[1] > start[1] && complete[1] === 1 && separating[1] < 1, selector);
+      for (const sample of result.boundary) {
+        assert.ok(sample.every((value, i) => Math.abs(value - result.boundary[1][i]) < .1),
+          selector + ' has no visible jump at the loop boundary');
+      }
     }
     for (const selector of ['.hero-art .rebuild-stroke', '.service-visual .rebuild-stroke',
       '.approach-graphic .rebuild-stroke', '.about-graphic .rebuild-stroke', '.contact-art .rebuild-stroke']) {

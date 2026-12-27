@@ -6,7 +6,7 @@ Branche `feature/illustration-reconstruction`, créée depuis `771c13e`. Les ill
 
 ## Déroulement
 
-Les séquences utilisent des transformations et des opacités sur les pièces SVG, avec un décalage de 120 ms par étape. Les tracés normalisés se dessinent avec `stroke-dasharray` et `stroke-dashoffset`. La phase de reconstruction s'étend approximativement de 6 à 46 % du cycle, la composition reste assemblée jusqu'à 70 %, puis les tracés et les pièces se séparent jusqu'à 96 %. Les transformations internes disposent de leurs propres éléments imbriqués. Les délais introduisent un léger décalage entre les pièces.
+Les séquences utilisent des transformations et des opacités sur les pièces SVG, avec un décalage de 120 ms par étape. Les tracés normalisés se dessinent avec `stroke-dasharray` et `stroke-dashoffset`. La reconstruction progresse jusqu’à 46 % du cycle, la composition reste assemblée jusqu’à 70 %, puis les tracés et les pièces se séparent progressivement jusqu’à la fin. Une courbe d’accélération et de décélération adoucit les raccords. Les transformations internes disposent de leurs propres éléments imbriqués. Les délais introduisent un léger décalage entre les pièces.
 
 | Illustration | Durée | Séquence |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ Chaque planche présente de gauche à droite l'état initial, la reconstruction,
 - Tests dans Edge local via Playwright, aux formats 1440 × 900, 390 × 844 et 360 × 800 pour les phases et débordements. Les tests de navigation et de galerie couvrent aussi 768 et 1024 px.
 - Pause/Lecture, suspension hors écran, secours sans IntersectionObserver et mouvement réduit vérifiés. En mouvement réduit, les compositions restent complètes et statiques.
 - Les 24 images Daily ont été décodées aux dimensions testées. Le formulaire a été vérifié sans envoi réel.
-- Mesures requestAnimationFrame en émulation locale, sur 45 intervalles par format. Médiane de 16,7 ms et 95e percentile de 16,8 ms aux trois formats. Ces mesures ne remplacent pas un profilage sur téléphone physique.
+- Mesures requestAnimationFrame en émulation locale, sur 45 intervalles par format. Médiane de 16,6 à 16,7 ms et 95e percentile de 17 ms aux trois formats. Ces mesures ne remplacent pas un profilage sur téléphone physique.
 
 ## Fichiers concernés
 
