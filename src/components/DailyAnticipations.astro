@@ -6,7 +6,14 @@ interface Props { variant?: 'showcase' | 'gallery' }
 const { variant = 'showcase' } = Astro.props;
 ---
 <div class:list={['anticipation', 'anticipation-' + variant]} data-motion-visual={variant === 'showcase' ? '' : undefined}>
-  <div class="anticipation-stage" data-motion-visual role="group" aria-label="Les trois états des rappels Daily">
+  {variant === 'showcase' && <fieldset class="anticipation-switcher">
+    <legend class="visually-hidden">Choisir une vue du rappel</legend>
+    {anticipationFrames.map(({ title }, i) => <>
+      <input type="radio" name="daily-preview" id={`daily-view-${i}`} value={i} checked={i === 0} />
+      <label for={`daily-view-${i}`}>{title}</label>
+    </>)}
+  </fieldset>}
+  <div class="anticipation-stage" role="group" aria-label="Les trois états des rappels Daily">
     {anticipationFrames.map(({ file, title, detail, alt }, i) => (
       <figure class="anticipation-frame">
         <img src={`${base}/images/daily/${file}`} alt={alt} width="780" height="1688" loading="lazy" decoding="async" />
@@ -31,20 +38,17 @@ const { variant = 'showcase' } = Astro.props;
   .anticipation-showcase figcaption { color: #e2e8f0 }
   .anticipation-showcase figcaption span { color: #93c5fd }
   .anticipation-controls { text-align: center; margin-top: 14px }
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.motion-ready) .anticipation-showcase .anticipation-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 }
-    :global(.motion-ready) .anticipation-showcase .anticipation-frame {
-      grid-area: 1 / 1;
-      animation: anticipation-cycle 15s ease-in-out infinite both;
-    }
-    :global(.motion-ready) .anticipation-showcase .anticipation-frame:nth-child(2) { animation-delay: -10s }
-    :global(.motion-ready) .anticipation-showcase .anticipation-frame:nth-child(3) { animation-delay: -5s }
-  }
-  @keyframes anticipation-cycle {
-    0%, 28% { opacity: 1 }
-    33.333%, 95% { opacity: 0 }
-    100% { opacity: 1 }
-  }
+  .anticipation-switcher { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 14px; padding: 0; border: 0 }
+  .anticipation-switcher input, .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  .anticipation-switcher label { cursor: pointer; border: 1px solid #475569; color: #e2e8f0; border-radius: 20px; padding: 5px 10px; font-size: 12px }
+  .anticipation-switcher input:checked + label { background: #2563eb; border-color: #93c5fd; color: white }
+  .anticipation-switcher input:focus-visible + label { outline: 2px solid #93c5fd; outline-offset: 2px }
+  .anticipation-showcase .anticipation-frame { display: none }
+  .anticipation-showcase .anticipation-frame:first-child { display: grid }
+  .anticipation-showcase:has(input[value="1"]:checked) .anticipation-frame:first-child,
+  .anticipation-showcase:has(input[value="2"]:checked) .anticipation-frame:first-child { display: none }
+  .anticipation-showcase:has(input[value="1"]:checked) .anticipation-frame:nth-child(2),
+  .anticipation-showcase:has(input[value="2"]:checked) .anticipation-frame:nth-child(3) { display: grid }
   @media (max-width: 560px) {
     .anticipation-gallery .anticipation-stage { grid-template-columns: minmax(0, 1fr); gap: 24px }
   }

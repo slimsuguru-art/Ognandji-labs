@@ -28,23 +28,23 @@ const services = [
       <article class="service-showcase-card">
         <div class="service-visual" aria-hidden="true">
           <span class="service-index">OL / 0{i + 1}</span>
-          {i === 0 && <svg viewBox="0 0 120 88" fill="none">
-            <rect x="10" y="10" width="100" height="68" rx="6" />
-            <path d="M10 27h100M22 19h2m7 0h2m7 0h2" />
-            <g class="service-web-lines"><path d="M23 40h36M23 49h52M23 58h27" /></g>
-            <g class="service-web-panel"><rect class="icon-window-panel" x="81" y="39" width="17" height="22" rx="2" /></g>
+          {i === 0 && <svg data-rebuild="web" viewBox="0 0 120 88" fill="none">
+            <g class="rebuild-piece" style="--step:0;--split-x:-7px;--split-y:-6px;--split-turn:-3deg"><rect pathLength="1" class="rebuild-stroke" x="10" y="10" width="100" height="68" rx="6" /></g>
+            <g class="rebuild-piece" style="--step:1;--split-x:10px;--split-y:6px;--split-turn:3deg"><path pathLength="1" class="rebuild-stroke" d="M10 27h100M22 19h2m7 0h2m7 0h2" /></g>
+            <g class="service-web-lines"><g class="rebuild-piece" style="--step:2;--split-x:-13px;--split-y:-6px;--split-turn:-3deg"><path pathLength="1" class="rebuild-stroke" d="M23 40h36M23 49h52M23 58h27" /></g></g>
+            <g class="service-web-panel"><g class="rebuild-piece" style="--step:3;--split-x:7px;--split-y:6px;--split-turn:3deg"><rect pathLength="1" class="rebuild-stroke icon-window-panel" x="81" y="39" width="17" height="22" rx="2" /></g></g>
           </svg>}
-          {i === 1 && <svg viewBox="0 0 120 88" fill="none">
-            <g class="service-layer-upper"><path class="icon-layer-top" d="m60 8 45 23-45 23L15 31 60 8Z" /><circle cx="60" cy="31" r="4" /></g>
-            <g class="service-layer-middle"><path d="m15 43 45 23 45-23" /></g>
-            <g class="service-layer-bottom"><path d="M15 55l45 23 45-23" /></g>
-            <path d="M60 31l14-7M46 31l14 7" />
+          {i === 1 && <svg data-rebuild="stack" viewBox="0 0 120 88" fill="none">
+            <g class="service-layer-upper"><g class="rebuild-piece" style="--step:0;--split-x:7px;--split-y:-8px;--split-turn:-4deg"><path pathLength="1" class="rebuild-stroke icon-layer-top" d="m60 8 45 23-45 23L15 31 60 8Z" /></g><g class="rebuild-piece" style="--step:1;--split-x:-10px;--split-y:8px;--split-turn:4deg"><circle pathLength="1" class="rebuild-stroke" cx="60" cy="31" r="4" /></g></g>
+            <g class="service-layer-middle"><g class="rebuild-piece" style="--step:2;--split-x:13px;--split-y:-8px;--split-turn:-4deg"><path pathLength="1" class="rebuild-stroke" d="m15 43 45 23 45-23" /></g></g>
+            <g class="service-layer-bottom"><g class="rebuild-piece" style="--step:3;--split-x:-7px;--split-y:8px;--split-turn:4deg"><path pathLength="1" class="rebuild-stroke" d="M15 55l45 23 45-23" /></g></g>
+            <g class="rebuild-piece" style="--step:4;--split-x:10px;--split-y:-8px;--split-turn:-4deg"><path pathLength="1" class="rebuild-stroke" d="M60 31l14-7M46 31l14 7" /></g>
           </svg>}
-          {i === 2 && <svg viewBox="0 0 120 88" fill="none">
-            <rect x="37" y="5" width="46" height="78" rx="8" />
-            <path d="M37 17h46M37 69h46M54 11h12" />
-            <g class="service-mobile-content"><path d="M50 31h20M50 40h20M50 49h12" /></g>
-            <circle class="icon-mobile-home" cx="60" cy="76" r="2" />
+          {i === 2 && <svg data-rebuild="mobile" viewBox="0 0 120 88" fill="none">
+            <g class="rebuild-piece" style="--step:0;--split-x:-7px;--split-y:-10px;--split-turn:-5deg"><rect pathLength="1" class="rebuild-stroke" x="37" y="5" width="46" height="78" rx="8" /></g>
+            <g class="rebuild-piece" style="--step:1;--split-x:10px;--split-y:10px;--split-turn:5deg"><path pathLength="1" class="rebuild-stroke" d="M37 17h46M37 69h46M54 11h12" /></g>
+            <g class="service-mobile-content"><g class="rebuild-piece" style="--step:2;--split-x:-13px;--split-y:-10px;--split-turn:-5deg"><path pathLength="1" class="rebuild-stroke" d="M50 31h20M50 40h20M50 49h12" /></g></g>
+            <g class="rebuild-piece" style="--step:3;--split-x:7px;--split-y:10px;--split-turn:5deg"><circle pathLength="1" class="rebuild-stroke icon-mobile-home" cx="60" cy="76" r="2" /></g>
           </svg>}
         </div>
         <div class="service-content">

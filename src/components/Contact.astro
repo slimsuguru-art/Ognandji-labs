@@ -6,19 +6,16 @@ import ProjectForm from './ProjectForm.astro';
     <div class="contact-intro">
       <div class="contact-art" aria-hidden="true">
         <svg viewBox="0 0 300 130" fill="none">
-          <g class="contact-trace trace-one">
-            <path d="M5 105H80L135 50H205L255 0" />
-            <path class="trace-glint" d="M5 105H80L135 50H205L255 0" />
-            <circle class="contact-node node-one" cx="80" cy="105" r="4" />
-            <circle class="contact-node node-two" cx="205" cy="50" r="4" />
+          <g class="contact-trace rebuild-piece trace-one" style="--step:0;--split-x:-14px;--split-y:10px;--split-turn:0deg">
+            <path pathLength="1" class="rebuild-stroke" d="M5 105H80L135 50H205L255 0" />
+            <circle pathLength="1" class="rebuild-stroke contact-node node-one" cx="80" cy="105" r="4" />
+            <circle pathLength="1" class="rebuild-stroke contact-node node-two" cx="205" cy="50" r="4" />
           </g>
-          <g class="contact-trace trace-two">
-            <path d="M5 120H90L145 65H215L280 0" />
-            <path class="trace-glint" d="M5 120H90L145 65H215L280 0" />
+          <g class="contact-trace rebuild-piece trace-two" style="--step:1;--split-x:-18px;--split-y:7px;--split-turn:0deg">
+            <path pathLength="1" class="rebuild-stroke" d="M5 120H90L145 65H215L280 0" />
           </g>
-          <g class="contact-trace trace-three">
-            <path d="M5 135H100L155 80H225L300 5" />
-            <path class="trace-glint" d="M5 135H100L155 80H225L300 5" />
+          <g class="contact-trace rebuild-piece trace-three" style="--step:2;--split-x:-22px;--split-y:4px;--split-turn:0deg">
+            <path pathLength="1" class="rebuild-stroke" d="M5 135H100L155 80H225L300 5" />
           </g>
         </svg>
       </div>
