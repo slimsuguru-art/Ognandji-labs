@@ -16,21 +16,24 @@ const steps = [
         <li class="approach-step">
           <div class="approach-visual" aria-hidden="true">
             <span class="approach-number">0{i + 1}</span>
-            <svg class="approach-graphic" viewBox="0 0 90 66" fill="none">
+            <span class="approach-graphic-motion">
+            <svg data-rebuild="approach" class="approach-graphic" viewBox="0 0 90 66" fill="none">
               {i === 0 && <>
-                <circle cx="39" cy="33" r="23" /><circle cx="39" cy="33" r="13" />
-                <path d="M39 4v12M39 50v12M10 33h12M56 33h23" />
-                <circle cx="39" cy="33" r="3" />
+                <g class="approach-rings"><g class="rebuild-piece" style="--step:0;--split-x:-7px;--split-y:-6px;--split-turn:-3deg"><circle pathLength="1" class="rebuild-stroke" cx="39" cy="33" r="23" /></g><g class="rebuild-piece" style="--step:1;--split-x:10px;--split-y:6px;--split-turn:3deg"><circle pathLength="1" class="rebuild-stroke" cx="39" cy="33" r="13" /></g></g>
+                <g class="approach-crosshair"><g class="rebuild-piece" style="--step:2;--split-x:-13px;--split-y:-6px;--split-turn:-3deg"><path pathLength="1" class="rebuild-stroke" d="M39 4v12M39 50v12M10 33h12M56 33h23" /></g></g>
+                <g class="rebuild-piece" style="--step:3;--split-x:7px;--split-y:6px;--split-turn:3deg"><circle pathLength="1" class="rebuild-stroke icon-target-core" cx="39" cy="33" r="3" /></g>
               </>}
               {i === 1 && <>
-                <path d="m45 5 34 19-34 19L11 24 45 5Z" />
-                <path d="m11 35 34 19 34-19M11 46l34 19 34-19M45 5v38" />
+                <g class="approach-layer-upper"><g class="rebuild-piece" style="--step:4;--split-x:-10px;--split-y:-6px;--split-turn:-3deg"><path pathLength="1" class="rebuild-stroke icon-layer-top" d="m45 5 34 19-34 19L11 24 45 5Z" /></g></g>
+                <g class="approach-layer-lower"><g class="rebuild-piece" style="--step:5;--split-x:13px;--split-y:6px;--split-turn:3deg"><path pathLength="1" class="rebuild-stroke" d="m11 35 34 19 34-19M11 46l34 19 34-19" /></g></g><g class="rebuild-piece" style="--step:6;--split-x:-7px;--split-y:-6px;--split-turn:-3deg"><path pathLength="1" class="rebuild-stroke" d="M45 5v38" /></g>
               </>}
               {i === 2 && <>
-                <rect x="10" y="9" width="70" height="48" rx="5" />
-                <path d="m31 23-10 10 10 10m28-20 10 10-10 10M48 20l-7 26" />
+                <g class="rebuild-piece" style="--step:7;--split-x:10px;--split-y:6px;--split-turn:3deg"><rect pathLength="1" class="rebuild-stroke" x="10" y="9" width="70" height="48" rx="5" /></g>
+                <g class="approach-code-brackets"><g class="rebuild-piece" style="--step:8;--split-x:-13px;--split-y:-6px;--split-turn:-3deg"><path pathLength="1" class="rebuild-stroke" d="m31 23-10 10 10 10m28-20 10 10-10 10" /></g></g>
+                <g class="rebuild-piece" style="--step:9;--split-x:7px;--split-y:6px;--split-turn:3deg"><path pathLength="1" class="rebuild-stroke icon-code-slash" d="M48 20l-7 26" /></g>
               </>}
             </svg>
+            </span>
           </div>
           <h3>{title}</h3>
           <p>{description}</p>
@@ -105,20 +108,27 @@ const steps = [
     font: 600 clamp(46px, 6vw, 82px)/1 var(--mono);
     letter-spacing: -.09em;
   }
-  .approach-graphic {
+  .approach-graphic-motion {
     width: clamp(52px, 7vw, 100px);
+    display: block;
+    transition: transform .22s ease;
+  }
+  .approach-graphic {
+    display: block;
+    width: 100%;
     height: auto;
     stroke: #60a5fa;
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
     opacity: .8;
-    transition: transform .22s ease, opacity .22s ease;
+    transition: opacity .22s ease;
   }
   .approach-step h3 { font-size: clamp(23px, 2.6vw, 36px); margin-bottom: 12px }
   .approach-step p { color: #cbd5e1; max-width: 390px }
   @media (hover: hover) {
-    .approach-step:hover .approach-graphic { transform: translateY(-3px); opacity: 1 }
+    .approach-step:hover .approach-graphic-motion { transform: translateY(-3px) }
+    .approach-step:hover .approach-graphic { opacity: 1 }
   }
   @media (max-width: 760px) {
     .approach-steps {
@@ -132,10 +142,10 @@ const steps = [
     .approach-step::before { top: 9px; left: -28px }
     .approach-visual { margin-bottom: 8px }
     .approach-number { font-size: 48px }
-    .approach-graphic { width: 68px }
+    .approach-graphic-motion { width: 68px }
   }
   @media (prefers-reduced-motion: reduce) {
-    .approach-graphic { transition: none }
-    .approach-step:hover .approach-graphic { transform: none }
+    .approach-graphic, .approach-graphic-motion { transition: none }
+    .approach-step:hover .approach-graphic-motion { transform: none }
   }
 </style>

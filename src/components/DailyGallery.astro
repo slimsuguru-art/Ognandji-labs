@@ -1,0 +1,39 @@
+---
+import { screenshotGroups } from '../data/daily';
+import { base } from '../site';
+---
+<div class="daily-gallery">
+  <p class="gallery-intro">Explorez les maquettes des principaux écrans de Daily, en versions claire et sombre lorsque disponibles.</p>
+  {screenshotGroups.map(({ id, title, views }, index) => (
+    <details class="gallery-group" open={index === 0}>
+      <summary><span>{title}</span><span class="gallery-count">{views.length} vues</span></summary>
+      <div class="gallery-views">
+        {views.map(({ file, label, alt }) => (
+          <figure>
+            <img src={`${base}/images/daily/${file}`} alt={alt} width="780" height="1688" loading="lazy" decoding="async" />
+            <figcaption>{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </details>
+  ))}
+</div>
+<style>
+  .daily-gallery { display: grid; gap: 12px; margin-bottom: 36px }
+  .gallery-intro { color: var(--muted); max-width: 700px; margin-bottom: 8px }
+  .gallery-group { border: 1px solid #cbd5e1; border-radius: 14px; background: white; overflow: hidden }
+  summary { display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; font: 600 20px var(--heading); color: var(--ink); list-style: none }
+  summary::-webkit-details-marker { display: none }
+  summary::after { content: "+"; color: var(--blue); font-size: 24px; margin-left: auto }
+  details[open] summary::after { content: "−" }
+  summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -3px }
+  .gallery-count { font: 500 12px var(--mono); color: var(--muted) }
+  .gallery-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 4px 20px 20px }
+  figure { min-width: 0; display: grid; justify-items: center; gap: 10px; align-content: start }
+  img { display: block; width: min(100%, 300px); height: auto; border-radius: 9% / 4.2% }
+  figcaption { font-size: 14px; font-weight: 600; text-align: center; color: var(--ink) }
+  @media (max-width: 640px) {
+    .gallery-views { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-inline: 14px }
+    summary { padding-inline: 14px; font-size: 18px }
+  }
+</style>

@@ -9,6 +9,17 @@ import FAQ from '../components/FAQ.astro';
 import Contact from '../components/Contact.astro';
 ---
 <MainLayout title="Digital Innovation Studio" description="Ognandji Labs conçoit des sites web et des applications web et mobiles pour les entrepreneurs et les PME.">
-  <Hero /><Services /><Approach /><DailyFeature />
-  <About /><FAQ /><Contact />
+  <Hero />
+  <div class="services-surface"><Services /></div>
+  <Approach />
+  <div class="daily-surface"><DailyFeature /></div>
+  <About />
+  <div class="faq-surface"><FAQ /></div>
+  <Contact />
 </MainLayout>
+
+<style>
+  .services-surface { background: #e5ecf5; border-bottom: 1px solid #cbd7e6 }
+  .daily-surface { background: #dfe7f2; border-bottom: 1px solid #cbd7e6 }
+  .faq-surface { background: #e4ebf3; border-block: 1px solid #cbd7e6 }
+</style>

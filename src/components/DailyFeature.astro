@@ -13,8 +13,10 @@ import DailyAnticipations from './DailyAnticipations.astro';
       <ul class="daily-features" aria-label="Fonctionnalités de Daily">
         {['Aujourd’hui', 'Planning', 'Objectifs', 'Stats', 'Historique'].map(feature => <li>{feature}</li>)}
       </ul>
-      <a class="button primary" href={page('daily')}>Découvrir Daily <span aria-hidden="true">↗</span></a>
+      <a class="button primary" href={page('daily')}>Découvrir Daily <span class="icon-arrow icon-diagonal" aria-hidden="true">↗</span></a>
     </div>
-    <div class="daily-showcase-visual"><DailyAnticipations /></div>
+    <div class="daily-showcase-visual">
+      <DailyAnticipations />
+    </div>
   </article>
 </section>

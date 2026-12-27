@@ -6,8 +6,17 @@ import ProjectForm from './ProjectForm.astro';
     <div class="contact-intro">
       <div class="contact-art" aria-hidden="true">
         <svg viewBox="0 0 300 130" fill="none">
-          <path d="M5 105H80L135 50H205L255 0M5 120H90L145 65H215L280 0M5 135H100L155 80H225L300 5" />
-          <circle cx="80" cy="105" r="4" /><circle cx="205" cy="50" r="4" />
+          <g class="contact-trace rebuild-piece trace-one" style="--step:0;--split-x:-14px;--split-y:10px;--split-turn:0deg">
+            <path pathLength="1" class="rebuild-stroke" d="M5 105H80L135 50H205L255 0" />
+            <circle pathLength="1" class="rebuild-stroke contact-node node-one" cx="80" cy="105" r="4" />
+            <circle pathLength="1" class="rebuild-stroke contact-node node-two" cx="205" cy="50" r="4" />
+          </g>
+          <g class="contact-trace rebuild-piece trace-two" style="--step:1;--split-x:-18px;--split-y:7px;--split-turn:0deg">
+            <path pathLength="1" class="rebuild-stroke" d="M5 120H90L145 65H215L280 0" />
+          </g>
+          <g class="contact-trace rebuild-piece trace-three" style="--step:2;--split-x:-22px;--split-y:4px;--split-turn:0deg">
+            <path pathLength="1" class="rebuild-stroke" d="M5 135H100L155 80H225L300 5" />
+          </g>
         </svg>
       </div>
       <p class="contact-label">05 / CONTACT</p>
@@ -17,14 +26,14 @@ import ProjectForm from './ProjectForm.astro';
         <span>Écrire au studio</span>
         <a href="mailto:ognandjiarafat@gmail.com">ognandjiarafat@gmail.com</a>
       </div>
-      <a class="contact-cta" href="#projet">Accéder au formulaire <span aria-hidden="true">↓</span></a>
+      <a class="contact-cta" href="#projet">Accéder au formulaire <span class="icon-arrow icon-down" aria-hidden="true">↓</span></a>
     </div>
     <ProjectForm />
   </div>
 </section>
 
 <style>
-  .contact-studio { background: #eaf0f8; border-top: 1px solid var(--line) }
+  .contact-studio { background: #dce6f2; border-top: 1px solid var(--line) }
   .contact-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 40px); align-items: start }
   .contact-intro { position: relative; overflow: hidden; background: var(--night); color: white; border: 1px solid #334155; border-radius: 18px; padding: clamp(24px, 3.5vw, 48px) }
   .contact-art { height: clamp(76px, 9vw, 128px); margin: 0 0 28px; overflow: hidden; border-bottom: 1px solid #334155; background-image: linear-gradient(#263449 1px, transparent 1px), linear-gradient(90deg, #263449 1px, transparent 1px); background-size: 24px 24px }
